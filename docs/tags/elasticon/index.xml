@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Elasticon on Ashish Tiwari | Search &amp; GenAI Engineer</title>
+    <link>https://ashish.one/tags/elasticon/</link>
+    <description>Recent content in Elasticon on Ashish Tiwari | Search &amp; GenAI Engineer</description>
+    <image>
+      <title>Ashish Tiwari | Search &amp; GenAI Engineer</title>
+      <url>https://ashish.one/img/speaker-pic/ashish.jpg</url>
+      <link>https://ashish.one/img/speaker-pic/ashish.jpg</link>
+    </image>
+    <generator>Hugo -- 0.136.4</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0530</lastBuildDate>
+    <atom:link href="https://ashish.one/tags/elasticon/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Accurate Results from Any Agent, at Lower Cost - Elastic{ON} 2026 Mumbai</title>
+      <link>https://ashish.one/talks/elasticon-2026-mumbai-agent-context/</link>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0530</pubDate>
+      <guid>https://ashish.one/talks/elasticon-2026-mumbai-agent-context/</guid>
+      <description>Elastic{ON} 2026 Mumbai talk on how Elastic&amp;#39;s context layer brings Elasticsearch relevance and efficiency to retrieving, assembling and maintaining context for AI agents, cutting cost and errors.</description>
+      <content:encoded><![CDATA[<h1 id="introduction">Introduction</h1>
+<p>Getting AI agents into production remains difficult. Token costs, relevance challenges, and inconsistent responses keep many from scaling. The root problem is that agents lack business context, and existing ways of providing it are incomplete and brittle.</p>
+<p>This session shows how Elastic&rsquo;s new context layer solves that by bringing Elasticsearch&rsquo;s relevance and efficiency to retrieving, assembling, and maintaining context for agents across any framework and data source.</p>
+<p>Key Takeaways:</p>
+<ul>
+<li>How to manage context for agents</li>
+<li>How to build reliable agents that cut costs and errors</li>
+<li>How to ship in any client you use</li>
+</ul>
+<h2 id="talk-video">Talk video</h2>
+<p><a href="https://www.elastic.co/events/elasticon/archive/elasticon-2026-mumbai-accurate-results-from-any-agent-at-lower-cost">Watch the session on elastic.co</a></p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

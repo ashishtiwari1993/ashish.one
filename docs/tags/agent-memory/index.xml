@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Agent-Memory on Ashish Tiwari | Search &amp; GenAI Engineer</title>
+    <link>https://ashish.one/tags/agent-memory/</link>
+    <description>Recent content in Agent-Memory on Ashish Tiwari | Search &amp; GenAI Engineer</description>
+    <image>
+      <title>Ashish Tiwari | Search &amp; GenAI Engineer</title>
+      <url>https://ashish.one/img/speaker-pic/ashish.jpg</url>
+      <link>https://ashish.one/img/speaker-pic/ashish.jpg</link>
+    </image>
+    <generator>Hugo -- 0.136.4</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 05 Sep 2026 12:00:00 +0530</lastBuildDate>
+    <atom:link href="https://ashish.one/tags/agent-memory/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>1 Million Tokens Are Not an Agent&#39;s Memory - AgentsNexus India 2026</title>
+      <link>https://ashish.one/talks/agentsnexus-2026-agent-memory/</link>
+      <pubDate>Sat, 05 Sep 2026 12:00:00 +0530</pubDate>
+      <guid>https://ashish.one/talks/agentsnexus-2026-agent-memory/</guid>
+      <description>AgentsNexus India 2026 talk on why larger context windows are not a substitute for real agent memory, and how to build durable memory for autonomous agents.</description>
+      <content:encoded><![CDATA[<h1 id="introduction">Introduction</h1>
+<p>Autonomous agents are only as capable as their ability to remember, and larger context windows do not solve that on their own. This session looks at why &ldquo;1 million tokens&rdquo; is not an agent&rsquo;s memory, and what it takes to give agents memory that persists, stays relevant, and scales.</p>
+<p><strong>Event:</strong> AgentsNexus India 2026, September 5, C V Vishveshwara Auditorium, Jawaharlal Nehru Planetarium, Bengaluru.</p>
+<h2 id="talk-video">Talk video</h2>
+
+
+    
+    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="allowfullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Zpysh7hIsdM?autoplay=0&controls=1&end=0&loop=0&mute=0&start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"
+      ></iframe>
+    </div>
+
+<h2 id="slides">Slides</h2>
+<p><a href="https://slides.ashish.one/agent-memory/">1 Million Tokens Are Not an Agent&rsquo;s Memory</a></p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

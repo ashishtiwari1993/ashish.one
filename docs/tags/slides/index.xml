@@ -19,12 +19,26 @@
       <pubDate>Tue, 19 May 2020 17:27:32 +0530</pubDate>
       <guid>https://ashish.one/slides/</guid>
       <description>&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://slides.ashish.one/otel&#34;&gt;Opentelemetry with Elastic&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://slides.ashish.one/function-calling&#34;&gt;Function calling&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a href=&#34;https://slides.ashish.one/otel&#34;&gt;Opentelemetry with Elastic&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a href=&#34;https://slides.ashish.one/function-calling&#34;&gt;Function calling&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a href=&#34;https://slides.ashish.one/agent-memory/&#34;&gt;1 Million Tokens Are Not an Agent&amp;rsquo;s Memory&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
 &lt;/ul&gt;</description>
       <content:encoded><![CDATA[<ul>
-<li><a href="https://slides.ashish.one/otel">Opentelemetry with Elastic</a></li>
-<li><a href="https://slides.ashish.one/function-calling">Function calling</a></li>
+<li>
+<p><a href="https://slides.ashish.one/otel">Opentelemetry with Elastic</a></p>
+</li>
+<li>
+<p><a href="https://slides.ashish.one/function-calling">Function calling</a></p>
+</li>
+<li>
+<p><a href="https://slides.ashish.one/agent-memory/">1 Million Tokens Are Not an Agent&rsquo;s Memory</a></p>
+</li>
 </ul>
 ]]></content:encoded>
     </item>

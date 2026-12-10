@@ -11,7 +11,7 @@
     </image>
     <generator>Hugo -- 0.136.4</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 23 Jan 2023 14:11:57 +0530</lastBuildDate>
+    <lastBuildDate>Thu, 27 Aug 2026 20:22:38 +0530</lastBuildDate>
     <atom:link href="https://ashish.one/tags/elastic-stacks-docker/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Start a single node elastic cluster with Docker Compose</title>

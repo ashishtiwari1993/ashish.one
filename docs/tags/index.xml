@@ -11,8 +11,57 @@
     </image>
     <generator>Hugo -- 0.136.4</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 10 Jan 2026 02:07:01 +0530</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0530</lastBuildDate>
     <atom:link href="https://ashish.one/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Agentic-Ai</title>
+      <link>https://ashish.one/tags/agentic-ai/</link>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/agentic-ai/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Agents</title>
+      <link>https://ashish.one/tags/agents/</link>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/agents/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Context-Engineering</title>
+      <link>https://ashish.one/tags/context-engineering/</link>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/context-engineering/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Elasticon</title>
+      <link>https://ashish.one/tags/elasticon/</link>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/elasticon/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Elasticsearch</title>
+      <link>https://ashish.one/tags/elasticsearch/</link>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/elasticsearch/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Genai</title>
+      <link>https://ashish.one/tags/genai/</link>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/genai/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Agent-Memory</title>
+      <link>https://ashish.one/tags/agent-memory/</link>
+      <pubDate>Sat, 05 Sep 2026 12:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/agent-memory/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Ai</title>
       <link>https://ashish.one/tags/ai/</link>
@@ -32,13 +81,6 @@
       <link>https://ashish.one/tags/elastic/</link>
       <pubDate>Thu, 08 Jan 2026 21:21:21 +0530</pubDate>
       <guid>https://ashish.one/tags/elastic/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Elasticsearch</title>
-      <link>https://ashish.one/tags/elasticsearch/</link>
-      <pubDate>Thu, 08 Jan 2026 21:21:21 +0530</pubDate>
-      <guid>https://ashish.one/tags/elasticsearch/</guid>
       <description></description>
     </item>
     <item>
@@ -95,13 +137,6 @@
       <link>https://ashish.one/tags/semantic-search/</link>
       <pubDate>Mon, 25 Aug 2025 12:09:27 +0530</pubDate>
       <guid>https://ashish.one/tags/semantic-search/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Genai</title>
-      <link>https://ashish.one/tags/genai/</link>
-      <pubDate>Mon, 25 Aug 2025 11:29:16 +0530</pubDate>
-      <guid>https://ashish.one/tags/genai/</guid>
       <description></description>
     </item>
     <item>
