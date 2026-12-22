@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Compliance on Ashish Tiwari | Search &amp; GenAI Engineer</title>
+    <link>https://ashish.one/tags/compliance/</link>
+    <description>Recent content in Compliance on Ashish Tiwari | Search &amp; GenAI Engineer</description>
+    <image>
+      <title>Ashish Tiwari | Search &amp; GenAI Engineer</title>
+      <url>https://ashish.one/img/speaker-pic/ashish.jpg</url>
+      <link>https://ashish.one/img/speaker-pic/ashish.jpg</link>
+    </image>
+    <generator>Hugo -- 0.136.4</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 22 Dec 2026 14:23:18 +0530</lastBuildDate>
+    <atom:link href="https://ashish.one/tags/compliance/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>RBI AI Guidance (RAAI) Explained: A Banker&#39;s Field Guide</title>
+      <link>https://ashish.one/blogs/rbi-ai-guidance-banker-field-guide/</link>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 +0530</pubDate>
+      <guid>https://ashish.one/blogs/rbi-ai-guidance-banker-field-guide/</guid>
+      <description>RBI AI guidance explained paragraph by paragraph for bankers: the RAAI Guidance 2026, its 7 sutras, 10 Guidance areas, and how Elastic maps to each.</description>
+      <content:encoded><![CDATA[<p>A customer asks your bank&rsquo;s chatbot about a prepayment charge. The bot answers confidently, and wrongly. The customer pays the wrong amount and complains. Who is responsible: the bank, the chatbot vendor, or the company that built the underlying model?</p>
+<p>On 10 December 2026, the Reserve Bank of India answered this in writing. The institution that deployed the AI remains <span class="rq">“fully accountable to its customers... regardless of the terms of its arrangement with the third party”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 117">¶117</a>, and <span class="rq">“remains responsible for services provided using Generative AI”</span>, with errors handled <span class="rq">“consistently with the treatment of human errors”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 132">¶132</a>.</p>
+<p>That is one paragraph out of 175. The document is the <strong>Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026</strong> (RBI/2026-27/327). It is the culmination of a process that began with the FREE-AI Committee in 2024. This post is a field guide to it, written so that a banker with no AI background can use it as a reference.</p>
+<p><em>A personal note: this is my own reading of the Guidance. The views are mine, not my employer&rsquo;s, and nothing here is legal or regulatory advice.</em></p>
+<h2 id="how-to-read-this-post">How to read this post</h2>
+<ul>
+<li><strong>Every claim about the Guidance carries a citation.</strong> <code>¶117</code> means paragraph 117 of the <a href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&amp;Mode=0">RBI document</a>; click it to open the source. &ldquo;Guidance V&rdquo; means the fifth numbered Guidance in the document; &ldquo;Annex&rdquo; is RBI&rsquo;s worked example.</li>
+<li><strong>RBI&rsquo;s own words are highlighted.</strong> Text in this style is quoted verbatim from the Guidance (or the FREE-AI release), so you can tell the regulator&rsquo;s language from my commentary.</li>
+<li><strong>My opinions are labelled.</strong> Where I interpret rather than quote, I say so. Where a widget is my illustration rather than RBI&rsquo;s rule, the caption says so.</li>
+<li><strong>Elastic appears throughout, and in depth in the last part.</strong> Look for the green &ldquo;Elastic angle&rdquo; boxes at the end of each section, then <a href="#part-15--how-elastic-fits">Part 15</a> for the full mapping, an agentic worked example and RBI&rsquo;s Annex replayed on Elastic. I work at Elastic, so treat those parts as a vendor&rsquo;s view. Where a decision stays with people, I say so and show how Elastic provides the workflow and the evidence.</li>
+<li>Not legal or compliance advice. Read the original.</li>
+</ul>
+<p>First, find your starting point:</p>
+<div class="raai-w" data-w="roles"><noscript>Interactive visual (needs JavaScript): roles</noscript></div>
+
+<hr>
+<h2 id="part-1--ai-in-five-minutes-for-people-who-run-banks-not-models">Part 1 · AI in five minutes (for people who run banks, not models)</h2>
+<p>You do not need to understand neural networks to govern AI. You do need a shared vocabulary. RBI&rsquo;s own definitions are deliberately broad: an <strong>AI system</strong> is a machine-based system that <span class="rq">“infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions”</span> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: Glossary 4">Glossary 4</a>).</p>
+<p>The terms that matter, in plain language, with where RBI uses them:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Term</th>
+          <th>What it means for a banker</th>
+          <th>Where RBI mentions it</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Traditional ML model</strong></td>
+          <td>A statistical scorecard learned from data: credit score, fraud score, churn prediction. Not new, but covered.</td>
+          <td>Technique-agnostic scope <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 9">¶9</a></td>
+      </tr>
+      <tr>
+          <td><strong>Generative AI</strong></td>
+          <td>Systems that produce text, images or documents. Outputs can be <span class="rq">“hallucinated, incomplete or inconsistent”</span>.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 131">¶131</a></td>
+      </tr>
+      <tr>
+          <td><strong>Hallucination</strong></td>
+          <td>A fluent, confident answer that is simply wrong.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 131">¶131</a></td>
+      </tr>
+      <tr>
+          <td><strong>RAG (retrieval-augmented)</strong></td>
+          <td>The AI first looks up your documents, then answers from them. The main way to keep answers grounded.</td>
+          <td>In scope <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 9">¶9</a>; <span class="rq">“retrieval of relevant information”</span> as a reliability measure <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 133">¶133</a></td>
+      </tr>
+      <tr>
+          <td><strong>AI agent</strong></td>
+          <td>An AI that pursues a goal by planning steps, calling tools and acting with limited human intervention at each step.</td>
+          <td>Definition <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: Glossary 1">Glossary 1</a>; Guidance VII.B</td>
+      </tr>
+      <tr>
+          <td><strong>Model drift</strong></td>
+          <td>The world changes, the model does not, and quality erodes slowly.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 95">¶95</a></td>
+      </tr>
+      <tr>
+          <td><strong>Red teaming</strong></td>
+          <td>Friendly attackers trying to make your AI misbehave.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 159–160">¶159–160</a></td>
+      </tr>
+      <tr>
+          <td><strong>Kill switch</strong></td>
+          <td>The ability to pause or disable AI actions fast.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 163">¶163</a></td>
+      </tr>
+  </tbody>
+</table>
+<p>Two ideas explain most of the Guidance.</p>
+<p><strong>1. AI is probabilistic.</strong> A calculator gives the same answer every time. A generative model does not. RBI asks that policies <span class="rq">“take into account the probabilistic and evolving nature of AI systems, including that outputs may not be fully deterministic”</span> and that known limitations are <span class="rq">“clearly understood and communicated to those who rely on AI outputs”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 19">¶19</a>. That single sentence changes how you test, approve and monitor.</p>
+<p><strong>2. An AI system is far more than a model.</strong> RBI says the lifecycle <span class="rq">“should extend beyond the underlying model and include data, prompts, retrieval mechanisms, interfaces, connected systems, third-party services and human processes”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 69">¶69</a>. If your risk team validates only the model, they are validating a fraction of what can go wrong.</p>
+<hr>
+<h2 id="part-2--what-rbi-actually-issued">Part 2 · What RBI actually issued</h2>
+<div class="raai-w" data-w="timeline"><noscript>Interactive visual (needs JavaScript): timeline</noscript></div>
+
+<h3 id="what-it-is">What it is</h3>
+<ul>
+<li>An <strong><span class="rq">“umbrella, principle-based framework”</span></strong> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 3">¶3</a> that is a <strong><span class="rq">“voluntary and non-prescriptive reference and practical resource”</span></strong> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 4">¶4</a>.</li>
+<li>It takes an <span class="rq">“enabling and proportionate approach, recognising that responsible innovation and effective risk management are mutually reinforcing”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 5">¶5</a>.</li>
+<li>It builds on the FREE-AI Committee report, the national India AI Governance Guidelines, and the Financial Stability Board&rsquo;s sound practices for AI <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 6">¶6</a>.</li>
+</ul>
+<h3 id="what-voluntary-does-and-does-not-mean">What &ldquo;voluntary&rdquo; does and does not mean</h3>
+<p>This is the single most misunderstood point, so read it carefully.</p>
+<ol>
+<li><strong>The Guidance itself is voluntary</strong> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 4">¶4</a>. It sets out recommended practices, not binding requirements.</li>
+<li><strong>It does not switch off existing rules.</strong> The sector is already subject to <span class="rq">“technology-neutral regulations and directions that remain relevant to activities involving the use of AI”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 3">¶3</a>. The Guidance <span class="rq">“complement[s], and not substitute[s] or modif[ies]”</span> them, and entities <span class="rq">“remain responsible for complying”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 7">¶7</a>.</li>
+<li><strong>It points to rules that do bite.</strong> It says the Guidance on Regulatory Principles for Model Risk Management, 2026 <span class="rq">“apply”</span> where AI relies on a model <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 70">¶70</a>; the Master Direction on Outsourcing of IT Services <span class="rq">“should be adhered to”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 111">¶111</a>; the DPDP Act, 2023 must be adhered to <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 77">¶77</a>; and AI security sits on top of the Cybersecurity Framework and the Master Direction on IT Governance, Risk, Controls and Assurance <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 155">¶155</a>.</li>
+<li><strong>It signals direction.</strong> RBI <span class="rq">“will also examine the need for more formal guidelines or directions”</span> as adoption widens <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 13">¶13</a>.</li>
+</ol>
+<blockquote>
+<p><strong>My reading:</strong> &ldquo;voluntary&rdquo; describes the legal status of this document, not the supervisory conversation. When a supervisor asks how you govern AI, this is the yardstick you will be measured against, and several of its building blocks already sit inside binding frameworks. Plan accordingly.</p>
+</blockquote>
+<h3 id="who-is-covered">Who is covered</h3>
+<p>The word that matters is <strong>Entity</strong>: anyone in <span class="rq">“the AI value chain”</span>, including RBI-regulated and supervised entities, FinTechs, technology service providers, AI model developers, model providers and other third-party providers (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: Glossary 5">Glossary 5</a>). An entity playing several roles should consider the Guidance relevant to each <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 8">¶8</a>.</p>
+<p>It applies <span class="rq">“irrespective of the underlying AI technique”</span>, from traditional ML to deep learning, NLP, computer vision, generative AI, foundation and frontier models, retrieval-augmented systems and agentic AI <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 9">¶9</a>.</p>
+<p>It is <strong>proportionate</strong>: the extent of application depends on the entity, its role in the value chain, the materiality of the use case, and the autonomy and complexity of the system, with greater consideration where AI affects <span class="rq">“customers, financial outcomes, compliance, critical operations, financial stability or other consequential decisions”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 10">¶10</a>.</p>
+<h3 id="how-to-read-the-verbs">How to read the verbs</h3>
+<p>RBI&rsquo;s drafting is precise. The verbs tell you how much room you have.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Firmer (&ldquo;should&rdquo; with no hedge)</th>
+          <th>Softer (&ldquo;consider&rdquo;, <span class="rq">“where appropriate”</span>, <span class="rq">“where warranted”</span>)</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Maintain a Board-approved AI Strategy and Policy <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 18">¶18</a></td>
+          <td><span class="rq">“consider adopting”</span> a three-lines model <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 33">¶33</a></td>
+      </tr>
+      <tr>
+          <td>Do not deploy until assessment, testing and approvals are complete <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 89">¶89</a></td>
+          <td>Structured red-team exercises are for high-impact systems, scope proportionate <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 160">¶160</a></td>
+      </tr>
+      <tr>
+          <td>Tell customers when they interact with an AI system <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 149">¶149</a></td>
+          <td>Kill-switch <span class="rq">“where warranted”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 163">¶163</a></td>
+      </tr>
+      <tr>
+          <td>Offer a choice of conventional non-AI channels <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 151">¶151</a></td>
+          <td>Continuity and exit arrangements <span class="rq">“where appropriate”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 123–124">¶123–124</a></td>
+      </tr>
+      <tr>
+          <td>Extend grievance redressal to AI-assisted decisions <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 153">¶153</a></td>
+          <td>Progressive deployment <span class="rq">“where appropriate”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 53">¶53</a></td>
+      </tr>
+  </tbody>
+</table>
+<blockquote>
+<p><strong>Nuance:</strong> most press summaries flatten these into &ldquo;RBI wants a kill switch&rdquo;. The text says something more careful: build the ability to pause or disable AI-enabled actions, <span class="rq">“including through an appropriate kill-switch mechanism, where warranted”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 163">¶163</a>, and periodically test fallbacks <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 164">¶164</a>. The difference matters when you decide what to build for a low-risk summariser versus a payments agent.</p>
+</blockquote>
+<h3 id="a-note-on-other-summaries">A note on other summaries</h3>
+<p>You will see the Guidance summarised as &ldquo;eight areas&rdquo; (strategy and policy, innovation, lifecycle, third-party AI, evolving capabilities, customer protection, security, and oversight), for example in <a href="https://newsonair.gov.in/rbi-issues-framework-for-responsible-adoption-of-ai-in-financial-sector/">News On AIR</a> and the <a href="https://dev.to/habib7442/rbis-new-ai-rulebook-for-banks-what-changes-for-you-your-bank-and-every-fintech-in-india-1gk3">DEV Community post</a>. Those are good orientation. The document itself is organised as <strong>seven Parts and ten numbered Guidance</strong> (the contents list in the RBI document), which is how this post is structured.</p>
+<hr>
+<h2 id="part-3--the-map-seven-parts-ten-guidance">Part 3 · The map: seven Parts, ten Guidance</h2>
+<div class="raai-w" data-w="framework"><noscript>Interactive visual (needs JavaScript): framework</noscript></div>
+
+<hr>
+<h2 id="part-4--the-seven-sutras-guidance-i">Part 4 · The Seven Sutras (Guidance I)</h2>
+<p>RBI <span class="rq">“adapted the Seven Sutras recommended by the FREE-AI Committee as the foundational principles for responsible AI”</span>. They are <span class="rq">“mutually reinforcing and considered together”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 14">¶14</a>, and <span class="rq">“provide the foundation for the approach set out in the subsequent Parts”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 16">¶16</a>.</p>
+<div class="raai-w" data-w="sutras"><noscript>Interactive visual (needs JavaScript): sutras</noscript></div>
+
+<blockquote>
+<p><strong>Nuance:</strong> the FREE-AI press release names the third sutra <span class="rq">“Innovation over Restraint”</span> (<a href="https://website.rbi.org.in/web/rbi/-/press-releases/report-of-the-committee-to-develop-a-framework-for-responsible-and-ethical-enablement-of-artificial-intelligence-free-ai-in-the-financial-sector">RBI</a>); the Guidance states it as <span class="rq">“Innovation with Safeguards”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 15(3)">¶15(3)</a>. The softer framing pairs permission with proportionate safeguards, and keeps the line that risk alone should not block beneficial uses.</p>
+</blockquote>
+<hr>
+<h2 id="part-5--strategy-and-governance-guidance-ii">Part 5 · Strategy and governance (Guidance II)</h2>
+<p>The Guidance opens its operating section with one instruction: treat AI as <span class="rq">“a long-term strategic capability”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 22">¶22</a>, guided by a Board-approved Strategy and Policy <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 18">¶18</a>.</p>
+<h3 id="what-the-board-must-do">What the Board must do</h3>
+<ul>
+<li><strong>Approve</strong> the AI strategy and policy and ensure resources, directly or through a Board Committee <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 28">¶28</a>.</li>
+<li><strong>Understand enough to ask informed questions.</strong> Entities <span class="rq">“should facilitate appropriate AI skilling at the Board level”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 29">¶29</a>.</li>
+<li><strong>Set an AI risk appetite</strong>: the types and extent of AI risk the entity will accept, with defined boundaries <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 26–27">¶26–27</a>.</li>
+<li><strong>Review the policy periodically</strong> after technology changes, material incidents and emerging risks <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 21">¶21</a>.</li>
+</ul>
+<p>What belongs in the policy: objectives, governance and accountability, the approach to human involvement, data and security, customer protection and recourse, third-party arrangements, lifecycle, and assurance <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 20">¶20</a>.</p>
+<blockquote>
+<p><strong>Question to ask first (¶25):</strong> <span class="rq">“Can this be achieved through a simpler AI or non-AI approach?”</span> RBI explicitly asks entities to consider this, weighing effectiveness, complexity, cost and risk <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 25">¶25</a>. This is the most underrated sentence in the document. Plenty of problems are solved better by a rule, a query or a form.</p>
+</blockquote>
+<h3 id="shadow-ai">Shadow AI</h3>
+<p>Entities <span class="rq">“should establish appropriate policy and controls for employee use of AI tools, whether internal or external”</span>, factoring in information sensitivity and whether a tool is publicly available <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 31">¶31</a>. Employees using AI tools should be trained on permitted use, information handling, verifying outputs and escalating concerns <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 61">¶61</a>. If your staff already paste customer text into public chatbots, this is where you start.</p>
+<h3 id="three-lines-of-ai-responsibility">Three lines of AI responsibility</h3>
+<div class="raai-w" data-w="lines"><noscript>Interactive visual (needs JavaScript): lines</noscript></div>
+
+<h3 id="materiality-risk-tiers-and-proportionate-oversight">Materiality, risk tiers and proportionate oversight</h3>
+<p>RBI asks every entity to define <strong>materiality</strong> (likelihood and impact of adverse outcomes) and set <strong>risk tiers</strong>, <span class="rq">“such as low, medium and high”</span>. The factors it lists are number and nature of customers or transactions affected, consequence of an incorrect output, influence on access to financial services, sensitivity of information, degree of autonomy, reversibility, and implications for operations or the wider system <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 35–37">¶35–37</a>.</p>
+<p>Its own example: <span class="rq">“a credit decisioning use case should warrant a higher risk tier than an internal document summarisation use case”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 90">¶90</a>.</p>
+<div class="raai-w" data-w="tier"><noscript>Interactive visual (needs JavaScript): tier</noscript></div>
+
+<blockquote>
+<p><strong>Nuance (¶38):</strong> <span class="rq">“Technical complexity, the use of a particular AI technique, or the availability of human oversight may not, by itself, determine the risk tier where the potential impact of the use case is significant.”</span> A simple model with a human click-through can still be High if it controls access to credit. A complex model summarising internal notes can still be Low.</p>
+</blockquote>
+<h3 id="how-much-human-involvement">How much human involvement?</h3>
+<p>RBI does not say &ldquo;always keep a human in the loop&rdquo;. It says match human involvement to the consequences, document the rationale and review it, and, crucially, make sure humans who are meant to intervene have <span class="rq">“sufficient information, authority and ability”</span> to do so <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 40–43">¶40–43</a>.</p>
+<div class="raai-w" data-w="spectrum"><noscript>Interactive visual (needs JavaScript): spectrum</noscript></div>
+
+<!-- raw HTML omitted -->
+<hr>
+<h2 id="part-6--innovation-guidance-iii-and-iv">Part 6 · Innovation (Guidance III and IV)</h2>
+<p>A common misreading is that this Guidance is about restriction. Read Guidance III and IV: a meaningful share of the operative text (¶46–66) is about enabling experimentation.</p>
+<p><strong>Start from a need, not a technology.</strong> Opportunities should be identified <span class="rq">“based on clearly defined customer, business or operational needs and expected outcomes, rather than solely on the availability of a particular technology”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 47">¶47</a>. Keep a pipeline of use cases for prioritisation <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 48">¶48</a>.</p>
+<p><strong>Use AI to widen access.</strong> RBI calls out <span class="rq">“Indian-language, voice, translation, transcription, document-assistance and assistive applications”</span> to address <span class="rq">“linguistic, digital, geographic and accessibility needs”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 49">¶49</a>. This is inclusion expressed as an opportunity, not only a risk.</p>
+<p><strong>Experiment inside boundaries.</strong> Provide avenues for proofs of concept, pilots and controlled trials <span class="rq">“within defined boundaries”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 50–51">¶50–51</a>.</p>
+<p><strong>Scale on evidence.</strong> Prefer limited roll-outs, shadow or controlled pilots, and phased scaling; scale with monitoring that grows with impact <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 53">¶53</a>. And be ready to stop: <span class="rq">“modifying, restricting or discontinuing AI applications where experience indicates that their benefits do not justify the associated risks”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 54">¶54</a>.</p>
+<h3 id="the-enablers-guidance-iv">The enablers (Guidance IV)</h3>
+<table>
+  <thead>
+      <tr>
+          <th>Enabler</th>
+          <th>What RBI asks</th>
+          <th>Para</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Data</strong></td>
+          <td>Reliable pipelines for sourcing, labelling and maintaining data; governed data that is discoverable; ethical use of alternative, synthetic or simulated data</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 55–57">¶55–57</a></td>
+      </tr>
+      <tr>
+          <td><strong>Infrastructure</strong></td>
+          <td>Controlled testing environments with <span class="rq">“controlled access to approved models, tools, datasets and computing environments”</span> and safeguards on external connectivity</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 58–60">¶58–60</a></td>
+      </tr>
+      <tr>
+          <td><strong>Skills</strong></td>
+          <td>AI literacy across business, technology, data, risk, compliance, security, legal and audit</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 61–62">¶61–62</a></td>
+      </tr>
+      <tr>
+          <td><strong>Collaboration</strong></td>
+          <td>Share non-sensitive practices; industry bodies to provide benchmarks and reference datasets, which <span class="rq">“complement, but not replace”</span> your own assessment</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 63–66">¶63–66</a></td>
+      </tr>
+  </tbody>
+</table>
+<!-- raw HTML omitted -->
+<hr>
+<h2 id="part-7--the-lifecycle-guidance-v">Part 7 · The lifecycle (Guidance V)</h2>
+<p>This is the heart of the Guidance in volume (¶68–109) and in practical consequence. The guiding sentence: <span class="rq">“assess the use case, govern data, test before deployment, monitor, reassess changes, be ready to suspend”</span> (Guidance V preamble).</p>
+<div class="raai-w" data-w="lifecycle"><noscript>Interactive visual (needs JavaScript): lifecycle</noscript></div>
+
+<p>Five things that are easy to miss:</p>
+<p><strong>1. Quiet failure is the dangerous kind.</strong> Monitoring should be <span class="rq">“attentive to model or data drift, gradual performance degradation and deterioration in outcomes, which may not trigger the same alerts as sudden failures”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 95">¶95</a>. Historical data should be checked for whether patterns <span class="rq">“remain relevant”</span> after changes in customer behaviour, products, markets or the economy <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 79">¶79</a>.</p>
+<p><strong>2. Changing a prompt is a change.</strong> RBI lists retraining, fine-tuning, <span class="rq">“changes to prompts or configuration, updates to underlying models, changes to retrieval sources, software or infrastructure updates, or changes in connected systems”</span> as ways an AI system changes. Material changes need reassessment before going live, and you need version records so an earlier version can be identified or restored <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 98–100">¶98–100</a>.</p>
+<p><strong>3. Approval is not a new bureaucracy.</strong> AI-specific assessment should be folded into your existing product approval process alongside credit, market and operational risk, with a risk tier confirmed and, where appropriate, calibrated deployment or enhanced early monitoring <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 90–92">¶90–92</a>.</p>
+<p><strong>4. Decide in advance when to pull the plug.</strong> Establish triggers for suspension or withdrawal: material deterioration, unexpected behaviour, security incidents, unacceptable customer outcomes, control failures. Responses range from restricting functionality to reverting to an earlier version or withdrawing the system. On decommissioning, give notice and retain records <span class="rq">“sufficient to address disputes or queries”</span> for a period set by internal policy <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 102–104">¶102–104</a>.</p>
+<p><strong>5. Keep an AI inventory.</strong> Not a spreadsheet of tools: a living record of every AI system and material use case, including experiments and retired systems <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 106">¶106</a>, with purpose, accountable owner, risk classification, model or technology, key data and external dependencies, degree of autonomy and human involvement, testing status, material changes and significant incidents <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 107">¶107</a>.</p>
+<blockquote>
+<p><strong>Testing, in RBI&rsquo;s words:</strong> functionality, performance, reliability, robustness, security, fairness, explainability, data suitability and customer experience; plus foreseeable failure conditions such as unexpected inputs and connected-system interactions; using back-testing, scenario and stress testing, SME review or simulation <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 85–87">¶85–87</a>. If your model validation covers only accuracy, this is the gap.</p>
+</blockquote>
+<!-- raw HTML omitted -->
+<hr>
+<h2 id="part-8--third-party-ai-guidance-vi">Part 8 · Third-party AI (Guidance VI)</h2>
+<p>Most banks will buy AI before they build it. Guidance VI is the vendor-management chapter, and its core is one paragraph:</p>
+<blockquote>
+<p><span class="rq">“An Entity deploying or relying on a third-party AI System remains fully accountable to its customers for the use of the AI System and outcomes arising from such use, regardless of the terms of its arrangement with the third party.”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 117">¶117</a></p>
+</blockquote>
+<div class="raai-w" data-w="accountability"><noscript>Interactive visual (needs JavaScript): accountability</noscript></div>
+
+<h3 id="due-diligence-trust-but-verify">Due diligence: trust, but verify</h3>
+<p>Before relying on a third-party system, understand its <span class="rq">“core capabilities, limitations, data flows, material dependencies, security and privacy practices”</span>. You may rely on certifications, but should also <span class="rq">“undertake its own assessment, as considered appropriate”</span>. Where information is incomplete, <span class="rq">“assess and document the resulting limitations and apply appropriate compensating controls, such as additional testing, monitoring, restricted use, contractual safeguards or human oversight”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 112–114">¶112–114</a>. This is practical: it admits that foundation-model vendors will not always tell you everything.</p>
+<h3 id="contracts-and-data">Contracts and data</h3>
+<p>Arrangements should cover <span class="rq">“permitted use, data handling, ownership, confidentiality, security, material changes, incident notification, information and assurance access, subcontracting, continuity and termination”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 115">¶115</a>. Before sending data to a third-party AI service, know how it is <span class="rq">“collected, processed, stored, retained and, where applicable, used for training, fine-tuning or improving the service”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 118–119">¶118–119</a>, and consider cross-border implications.</p>
+<h3 id="concentration-and-exit">Concentration and exit</h3>
+<p>Entities should consider whether <span class="rq">“reliance on common AI models, cloud platforms or other critical providers create concentration or correlated-failure risks”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 120–122">¶120–122</a>. Plan continuity at adoption: alternative providers or models, manual processes, degraded-service modes, and exit arrangements covering data portability, transition assistance and orderly termination <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 123–124">¶123–124</a>.</p>
+<h3 id="the-providers-side">The providers&rsquo; side</h3>
+<p>AI providers and TSPs <em>should</em>: document intended use, limitations, training-data characteristics (where permissible) and performance boundaries; tell you promptly about material limitations or degradation; give agent permission controls; and give <span class="rq">“reasonable advance notice”</span> of model changes <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 126–129">¶126–129</a>. These are expectations of providers, not contractual rights. Your contract is where they become enforceable.</p>
+<blockquote>
+<p><strong>My reading:</strong> model-version updates are the new software patch Tuesday, except the &ldquo;patch&rdquo; can silently change decisions. The Annex dramatises exactly this (step 9 below). Contract for notice, keep a regression suite, and never auto-upgrade a Tier-High model.</p>
+</blockquote>
+<!-- raw HTML omitted -->
+<hr>
+<h2 id="part-9--generative-and-agentic-ai-guidance-vii">Part 9 · Generative and agentic AI (Guidance VII)</h2>
+<p>RBI frames this Part with a candid admission: AI <span class="rq">“at times generate[s] outputs that are not on expected lines”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 130">¶130</a>.</p>
+<h3 id="generative-ai">Generative AI</h3>
+<ul>
+<li><strong>Assume outputs can be wrong</strong> and calibrate reliance to consequences <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 131">¶131</a>.</li>
+<li><strong>You own the errors</strong>, handled consistently with human errors <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 132">¶132</a>.</li>
+<li><strong>Make it reliable</strong> through <span class="rq">“trusted sources, retrieval of relevant information, defined response boundaries, automated checks or human review”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 133">¶133</a>.</li>
+<li><strong>Test under variation</strong> of prompts, context and models, including manipulated outputs <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 134">¶134</a>.</li>
+<li><strong>Customer-facing content</strong> must be accurate, not misleading, and <span class="rq">“appropriately indicated”</span> as AI-generated <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 135">¶135</a>.</li>
+<li><strong>Anticipate misuse</strong>: impersonation, manipulated communications, misleading documents, circumventing processes <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 136">¶136</a>.</li>
+</ul>
+<h3 id="agentic-ai">Agentic AI</h3>
+<p>An agent can <span class="rq">“pursue a defined objective with a degree of autonomy”</span>, invoking tools and acting with <span class="rq">“limited / no human intervention at each individual step”</span> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: Glossary 1">Glossary 1</a>). That is where RBI asks for <span class="rq">“additional caution, particularly for external or consumer-facing applications”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 137">¶137</a>:</p>
+<ol>
+<li><strong>Is autonomy suitable at all?</strong> Consider customer, financial, legal and reputational consequences <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 138">¶138</a>.</li>
+<li><strong>Define scope tightly.</strong> Actions, systems, data and tools; permissions limited to what is necessary and reviewed <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 139">¶139</a>.</li>
+<li><strong>Split autonomous vs. approved actions</strong>, with more human control as consequences grow <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 140">¶140</a>.</li>
+<li><strong>Watch for compounding errors</strong> when agents chain tools, APIs and other AIs <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 141">¶141</a>.</li>
+<li><strong>Make it reconstructable and stoppable.</strong> Material actions must be identifiable and reconstructable, with means to <span class="rq">“intervene, override, suspend or terminate the system independently of the AI Agent”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 142">¶142</a>.</li>
+<li><strong>Govern the inputs.</strong> Understand what knowledge sources and connected systems influence an output, and monitor changes to them <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 143–144">¶143–144</a>.</li>
+</ol>
+<div class="raai-w" data-w="agent"><noscript>Interactive visual (needs JavaScript): agent</noscript></div>
+
+<blockquote>
+<p><strong>Nuance:</strong> <span class="rq">“independently of the AI Agent”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 142">¶142</a> is a design constraint. The off switch cannot depend on the agent&rsquo;s own cooperation or sit inside its tool set.</p>
+</blockquote>
+<!-- raw HTML omitted -->
+<hr>
+<h2 id="part-10--protecting-the-customer-guidance-viii">Part 10 · Protecting the customer (Guidance VIII)</h2>
+<p>AI <span class="rq">“can reduce human interaction and give rise to risks of unfair or inappropriate outcomes for customers”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 146">¶146</a>, so Guidance VIII starts from a principle: AI <span class="rq">“should not diminish a customer&#39;s ability to understand or seek review of an AI-assisted interaction or outcome”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 147">¶147</a>.</p>
+<div class="raai-w" data-w="journey"><noscript>Interactive visual (needs JavaScript): journey</noscript></div>
+
+<p>Details worth noting:</p>
+<ul>
+<li><strong>Disclosure is direct:</strong> <span class="rq">“provide clear and transparent information that the customer is interacting with an AI-based system”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 149">¶149</a>.</li>
+<li><strong>Explanation is proportionate:</strong> where AI materially influences a decision affecting a customer, give <span class="rq">“an understandable explanation of the principal factors”</span>, with extent <span class="rq">“proportionate to the nature and significance of the decision”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 150">¶150</a>. The Guidance sets no format or turnaround time. I would expect that to be where supervisory expectations firm up first.</li>
+<li><strong>A non-AI channel must exist.</strong> <span class="rq">“Customers should be provided a choice to interact through conventional, non-AI channels”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 151">¶151</a>.</li>
+<li><strong>Human reviewers need real authority</strong> to <span class="rq">“review and, where appropriate, correct or override”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 152">¶152</a>.</li>
+<li><strong>No parallel complaints system.</strong> Existing grievance redressal extends to AI-assisted decisions <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 153">¶153</a>.</li>
+<li><strong>Customer data</strong> for training, fine-tuning or personalisation must stay within permitted purpose and consent <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 154">¶154</a>.</li>
+</ul>
+<!-- raw HTML omitted -->
+<hr>
+<h2 id="part-11--security-and-resilience-guidance-ix">Part 11 · Security and resilience (Guidance IX)</h2>
+<p>AI adds attack surfaces that traditional security frameworks do not name. RBI asks entities to consider AI-specific approaches <span class="rq">“in addition to”</span> the existing cybersecurity framework <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 155">¶155</a>.</p>
+<div class="raai-w" data-w="attack"><noscript>Interactive visual (needs JavaScript): attack</noscript></div>
+
+<ul>
+<li><strong>Protect the whole stack</strong>: models, data, prompts, credentials and the environments they run in <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 157">¶157</a>.</li>
+<li><strong>Test adversarially</strong>, including attempts to circumvent safeguards, induce unsafe or discriminatory outputs and extract sensitive information; structured red-teaming for high-impact systems; findings must feed back into validation and monitoring <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 159–161">¶159–161</a>.</li>
+<li><strong>Fail safely.</strong> Systems <span class="rq">“should be designed to operate safely where the underlying model, data source, connected system or external service becomes unavailable, compromised or operates outside its parameters”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 162">¶162</a>.</li>
+<li><strong>Have fallbacks and a kill switch</strong> where warranted, including human or conventional fallback, alternative models, restricted functionality and the ability to suspend AI-enabled actions <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 163">¶163</a>, and <strong>test them</strong> so critical services continue <span class="rq">“without reliance on AI, for a reasonable period”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 164">¶164</a>.</li>
+</ul>
+<!-- raw HTML omitted -->
+<hr>
+<h2 id="part-12--assurance-and-oversight-guidance-x">Part 12 · Assurance and oversight (Guidance X)</h2>
+<p>Accountability <span class="rq">“continues beyond deployment”</span> (Guidance X preamble). The four practices:</p>
+<ol>
+<li><strong>Monitor and validate</strong> against intended purpose and approved parameters, retaining enough information for investigation and review, and detect when a system&rsquo;s risk profile changes enough to warrant revalidation or suspension <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 166–167">¶166–167</a>.</li>
+<li><strong>Detect and respond to incidents</strong>: unauthorised access, data compromise, manipulation, anomalous or unsafe behaviour; investigate, and isolate, restrict, suspend or disable; do root-cause analysis and feed learnings back <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 168–170">¶168–170</a>.</li>
+<li><strong>Independent review</strong>: consistent with three lines of defence, internal audit gives assurance on AI governance and controls, supplemented by qualified external expertise where necessary <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 171–173">¶171–173</a>.</li>
+<li><strong>Disclose publicly</strong>, proportionately: AI strategy and areas of use, governance and responsible innovation approach, and measures for trustworthy AI <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 174–175">¶174–175</a>.</li>
+</ol>
+<blockquote>
+<p><strong>Nuance:</strong> I did not find an AI-specific obligation in this Guidance to report incidents to the RBI. Existing incident-reporting requirements continue to apply by virtue of ¶7. Check how your current obligations read across to AI incidents.</p>
+</blockquote>
+<!-- raw HTML omitted -->
+<hr>
+<h2 id="part-13--the-rbis-own-worked-example-ai-in-loan-underwriting">Part 13 · The RBI&rsquo;s own worked example: AI in loan underwriting</h2>
+<p>The Annex is the best page in the document for anyone who learns by example. A bank wants a third-party AI to recommend personal loan decisions to an authorised credit officer; the final decision stays with the bank.</p>
+<div class="raai-w" data-w="annex"><noscript>Interactive visual (needs JavaScript): annex</noscript></div>
+
+<p>Read the Annex as a model of <em>what good looks like</em>: PoC before production, vendor opacity compensated by the bank&rsquo;s own testing, a human with authority, controlled roll-out, monitoring that catches what testing missed, a vendor update that is tested and deferred, and finally a decision to <strong>narrow</strong> the system rather than defend it. That last step is the cultural point: reverting some cases to conventional assessment is a success of governance, not a failure of AI.</p>
+<!-- raw HTML omitted -->
+<hr>
+<h2 id="part-14--reading-between-the-lines">Part 14 · Reading between the lines</h2>
+<p>These are my observations, not RBI&rsquo;s words. Each rests on the paragraphs cited.</p>
+<ol>
+<li><strong>It regulates systems, not models.</strong> Prompts, retrieval sources, tools and human workflows are in scope <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 69">¶69</a>. Governance teams organised around &ldquo;model validation&rdquo; will need a wider lens.</li>
+<li><strong>It treats AI like a person on the payroll.</strong> Errors are handled <span class="rq">“in a manner consistent with the treatment of human errors”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 132">¶132</a>; humans must have authority <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 43">¶43</a>; there are three lines of oversight <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 33">¶33</a>. That is a familiar mental model for banks, and it is the right one.</li>
+<li><strong>Proportionality is both relief and trap.</strong> A smaller entity can scale practices down <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 34">¶34</a>, but &ldquo;proportionate&rdquo; must be justified and documented, for instance the human-involvement rationale <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 41">¶41</a>.</li>
+<li><strong>Evidence is the deliverable.</strong> Inventory, reconstructable agent actions, monitoring records, version history, retained records for disputes <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 100, 104, 107, 142, 166">¶100, 104, 107, 142, 166</a>. The theme is: be able to show your work.</li>
+<li><strong>Open questions remain.</strong> The text sets no format or timeline for customer explanations <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 150">¶150</a>, no fixed retention period (per internal policy) <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 104, 109">¶104, 109</a>, and no standard accuracy, fairness or explainability test. Industry benchmarking is encouraged but explicitly <span class="rq">“complement, but not replace”</span> your own assessment <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 65">¶65</a>. Expect these to firm up if RBI moves to directions <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 13">¶13</a>.</li>
+<li><strong>The competitive angle.</strong> Public disclosure of AI approach <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 174–175">¶174–175</a> turns governance into something customers and counterparties can compare.</li>
+</ol>
+<h3 id="where-are-you-today">Where are you today?</h3>
+<div class="raai-w" data-w="checklist"><noscript>Interactive visual (needs JavaScript): checklist</noscript></div>
+
+<hr>
+<h2 id="part-15--how-elastic-fits">Part 15 · How Elastic fits</h2>
+<p><em>Full disclosure: I work at Elastic. No product makes a bank &ldquo;RAAI-compliant&rdquo;, because strategy, risk appetite, approvals and customer duties are decisions that people make. But almost every expectation in the Guidance asks for something a platform can do: hold the record, enforce access, retrieve the right evidence, watch for change, raise an alarm. This section shows how, expectation by expectation, and where a capability is not a ready-made feature, it says what to assemble.</em></p>
+<p>The Guidance keeps returning to the same few technical needs: grounded answers, least-privilege access, traceability, monitoring, resilience and portability. Elastic&rsquo;s search, observability and security capabilities line up with them. Each row below pairs what RBI expects with what Elastic offers, and names the part that stays with your people: the decisions, thresholds and policies are yours, while Elastic supplies the capability and the evidence.</p>
+<h3 id="the-elastic-platform-surveyed">The Elastic platform, surveyed</h3>
+<p>Before mapping anything, I went through the platform layer by layer: search, agents and automation, observability, security, platform governance, and deployment. Browse the layers below, then see how they line up with the Guidance.</p>
+<div class="raai-w" data-w="ecosystem"><noscript>Interactive visual (needs JavaScript): ecosystem</noscript></div>
+
+<h3 id="reference-pattern">Reference pattern</h3>
+<p>The diagram reads left to right as a data flow and top to bottom as the AI lifecycle from Guidance V. The strip across the top lists the nine lifecycle stages and the Elastic component each relies on; the matching number badges on every block show where each stage lives in the architecture. The pills carry the RBI paragraph numbers. Click a stage to light up the blocks that support it, or click a block to see its paragraphs.</p>
+<div class="raai-w" data-w="arch"><noscript><img src="/img/elastic/rbi-reference-architecture.svg" alt="Reference architecture for governed AI on Elastic, with lifecycle stages 1 to 9 mapped to each component" style="width:100%"></noscript></div>
+
+<p>The same mapping in table form. RBI labels these stages A to I in the Guidance; I number them 1 to 9 here to keep them distinct from the paragraph numbers.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Stage</th>
+          <th>RBI</th>
+          <th>Where it lives on Elastic</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>1 · Use case assessment and design</strong></td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 71–76">¶71–76</a> (V.A)</td>
+          <td>AI inventory in Elasticsearch; an approval workflow with a human step for onboarding a new use case</td>
+      </tr>
+      <tr>
+          <td><strong>2 · Data governance</strong></td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 77–80">¶77–80</a> (V.B)</td>
+          <td>Ingest pipelines, redaction and NER; document- and field-level security</td>
+      </tr>
+      <tr>
+          <td><strong>3 · Develop, procure, configure</strong></td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 81–83">¶81–83</a> (V.C)</td>
+          <td>Hybrid retrieval, Agent Builder tools, Inference API so the model stays swappable</td>
+      </tr>
+      <tr>
+          <td><strong>4 · Testing</strong></td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 84–88">¶84–88</a> (V.D)</td>
+          <td>Evaluation workflows, retrieval tests, adversarial prompt results indexed for review</td>
+      </tr>
+      <tr>
+          <td><strong>5 · Approval and deployment</strong></td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 89–93">¶89–93</a> (V.E)</td>
+          <td>Workflow approval step; scoped privileges and API keys at go-live</td>
+      </tr>
+      <tr>
+          <td><strong>6 · Monitoring</strong></td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 94–97">¶94–97</a> (V.F)</td>
+          <td>LLM observability, anomaly detection, alerting, SLOs</td>
+      </tr>
+      <tr>
+          <td><strong>7 · Changes and reassessment</strong></td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 98–100">¶98–100</a> (V.G)</td>
+          <td>Audit events for agent and tool changes, a change-log index, re-run evaluations</td>
+      </tr>
+      <tr>
+          <td><strong>8 · Suspension and decommissioning</strong></td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 101–105">¶101–105</a> (V.H)</td>
+          <td>Key revocation, lexical or human fallback, snapshots and lifecycle-managed retention</td>
+      </tr>
+      <tr>
+          <td><strong>9 · Documentation and inventory</strong></td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 106–109">¶106–109</a> (V.I)</td>
+          <td>Index of record, dashboards for owners and audit</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="the-mapping-theme-by-theme">The mapping, theme by theme</h3>
+<p>Twelve themes, each tied to the paragraphs that drive it. Availability varies by version, deployment type and subscription, so check the linked docs for yours.</p>
+<p><strong>1. Grounded answers, fewer hallucinations</strong> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 131, 133, 143–144">¶131, 133, 143–144</a>)
+RBI names <span class="rq">“trusted sources”</span> and <span class="rq">“retrieval of relevant information”</span> as reliability measures <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 133">¶133</a>. In Elastic, this is <a href="https://www.elastic.co/docs/solutions/search/hybrid-semantic-text">hybrid search</a>: keyword and vector retrieval fused with reciprocal rank fusion, <code>semantic_text</code> fields for embeddings, and a reranking retriever for precision. Embedding and rerank models are served through the <a href="https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-inference">Inference API</a> or the Elastic Inference Service, which Elastic has <a href="https://www.elastic.co/search-labs/blog/jina-rerankers-elastic-inference-service">extended with multilingual Jina embeddings and rerankers</a>; validate quality on your own Indian languages before relying on them <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 49">¶49</a>. The retrieved passages can be returned <em>with</em> the answer, which supports the explanation duty <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 150">¶150</a> and RBI&rsquo;s requirement to understand what influences an output <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 144">¶144</a>.</p>
+<p><strong>2. Least privilege for humans, apps and agents</strong> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 31, 139, 157">¶31, 139, 157</a>)
+<a href="https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level">Document- and field-level security</a> restrict which documents and fields a role can read, and <a href="https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/user-authentication">user authentication</a> integrates with enterprise identity through realms such as SAML and OIDC. <a href="https://www.elastic.co/docs/explore-analyze/ai-features/elastic-agent-builder">Agent Builder</a> governs access through privileges, and per the <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/permissions">permissions</a> and <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/mcp-server">MCP server</a> docs, MCP tool calls are limited by the calling identity&rsquo;s permissions. API keys inherit the privileges of their creator. This is the technical counterpart of ¶139&rsquo;s &ldquo;permissions should be limited to what is necessary&rdquo;. Check licensing and version requirements for Agent Builder in your environment.</p>
+<p><strong>3. Reconstructable actions and audit trail</strong> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 98, 142, 166, 169">¶98, 142, 166, 169</a>)
+Elasticsearch and Kibana <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/enable-audit-logging.html">audit logging</a> record security-relevant events. For agents specifically, Kibana records audit events when agents, tools and skills are created, updated or deleted and when conversations are created; conversation history is persisted; and <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/collect-traces">Agent Builder traces can be collected</a>, with an option to include the agent&rsquo;s system prompt. That lets you answer &ldquo;who changed the agent, and what did it do?&rdquo;, which matters because RBI treats prompt and configuration changes as changes <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 98">¶98</a>. I did not find a built-in version history or diff for agent instructions, so keep your own change record (a small index of instruction versions is enough).</p>
+<p><strong>4. Monitoring quality and drift</strong> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 94–97, 166–167">¶94–97, 166–167</a>)
+<a href="https://www.elastic.co/docs/solutions/observability/apps/llm-observability">LLM observability</a> covers latency, token usage, errors and prompts/responses for providers such as Amazon Bedrock, Azure OpenAI and Google Vertex AI. <a href="https://www.elastic.co/docs/reference/opentelemetry/use-cases/llms/">EDOT and OpenTelemetry</a> add application-level tracing of LLM calls (documented as tech preview, with coverage that varies by language). <a href="https://www.elastic.co/docs/explore-analyze/machine-learning/anomaly-detection">Anomaly detection</a> finds departures from normal; <a href="https://www.elastic.co/docs/explore-analyze/alerting/alerts">alerting</a> and <a href="https://www.elastic.co/docs/solutions/observability/incident-management/service-level-objectives-slos">SLOs</a> turn thresholds into action <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 96">¶96</a>. One caution: <em>accuracy</em> drift is not detected automatically. Log evaluation scores or outcomes per release, then trend them. Elastic stores and alerts on the signal; you define it.</p>
+<p><strong>5. Incident response and AI-specific threats</strong> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 158, 168–170">¶158, 168–170</a>)
+Detection rules, alerts and <a href="https://www.elastic.co/docs/solutions/security/investigate/cases">cases</a> support the detect-investigate-contain-learn loop. Elastic Security Labs <a href="https://elastic.co/security-labs/blog/ai-security-detection-rules-coding-agents-mcp">announced 143 detection rules for AI agents and LLM platforms</a> mapped to <a href="https://elastic.co/security-labs/blog/mitre-atlas-elastic-security-detection-coverage">MITRE ATLAS</a> with Elastic 9.6; that is vendor material, so confirm coverage in your version&rsquo;s release notes and against ¶158&rsquo;s list. <a href="https://www.elastic.co/docs/solutions/security/ai/attack-discovery">Attack Discovery</a> uses an LLM to correlate alerts for the SOC (documented as technical preview in serverless).</p>
+<p><strong>6. Data protection and PII</strong> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 77–80, 119, 154">¶77–80, 119, 154</a>)
+The <a href="https://www.elastic.co/docs/reference/enrich-processor/redact-processor">redact processor</a> masks sensitive values before indexing. For free-text, you can <a href="https://www.elastic.co/docs/explore-analyze/machine-learning/nlp/ml-nlp-ner-example">import a named-entity-recognition model</a> and run it in an ingest pipeline to find people, locations and organisations; general identifiers such as account numbers need custom patterns. Per-field permissions limit exposure afterwards. On Elastic Cloud Hosted, <a href="https://www.elastic.co/docs/deploy-manage/security/encrypt-deployment-with-customer-managed-encryption-key">customer-managed encryption keys</a> are available with the Enterprise subscription; for self-managed clusters, disk-level encryption is your responsibility.</p>
+<p><strong>7. Concentration risk, exit and portability</strong> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 120–124">¶120–124</a>)
+The <a href="https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-inference">Inference API</a> lets you connect different model providers or your own hosted models behind the same search and agent layer, so a model or vendor can be swapped without re-architecting retrieval. I showed one such pattern in <a href="/blogs/vector-search-with-litellm-elasticsearch/">Vector search with a private model using LiteLLM and Elasticsearch</a>. One honest caveat: Elastic is itself a dependency under ¶120. The mitigations are real (self-managed deployment, snapshot-based export, open APIs), but include the platform in your own concentration assessment.</p>
+<p><strong>8. Resilience, fallback and a stoppable system</strong> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 142, 162–164">¶142, 162–164</a>)
+Replicas, <a href="https://www.elastic.co/docs/deploy-manage/tools/cross-cluster-replication">cross-cluster replication</a> and <a href="https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore">snapshots</a> address availability and recovery; <a href="https://www.elastic.co/docs/deploy-manage/remote-clusters">cross-cluster search</a> can treat an unavailable remote cluster as optional rather than failing the whole query. Keep <em>lexical</em> search working when embedding or LLM services are down, so the <span class="rq">“fallback to a human or conventional process”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 163">¶163</a> is a real service. For a hard stop, invalidating an <a href="https://www.elastic.co/docs/deploy-manage/api-keys/elasticsearch-api-keys">API key</a> or revoking the agent&rsquo;s role removes its data access independently of the agent <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 142">¶142</a>.</p>
+<p><strong>9. Retention, inventory and documentation</strong> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 104, 106–109">¶104, 106–109</a>)
+<a href="https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management">Index lifecycle management</a> and <a href="https://www.elastic.co/docs/manage-data/lifecycle/data-tiers">data tiers</a> retain and age interaction and decision records on your schedule; <a href="https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/searchable-snapshots">searchable snapshots</a> (Enterprise) keep long histories searchable at lower cost. An AI inventory is something you build, not a product you switch on: index each system&rsquo;s record (owner, tier, model, data, testing status, incidents) and build dashboards for the second line and audit.</p>
+<p><strong>10. Human oversight and approval, built in</strong> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 40–43, 137–140, 152">¶40–43, 137–140, 152</a>)
+This is where the platform goes beyond building blocks. <a href="https://www.elastic.co/docs/explore-analyze/workflows/steps">Elastic Workflows</a> has <a href="https://www.elastic.co/docs/explore-analyze/workflows/authoring-techniques/human-in-the-loop">human-in-the-loop steps</a>: <a href="https://www.elastic.co/docs/explore-analyze/workflows/steps/wait-for-approval"><code>waitForApproval</code></a> pauses a run for an approve-or-reject decision, and <a href="https://www.elastic.co/docs/explore-analyze/workflows/steps/wait-for-input"><code>waitForInput</code></a> collects a structured form (notes, severity, a choice). The run waits, shows as waiting in execution history, and resumes with the person&rsquo;s response. Because <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/agents-and-workflows">workflows can be exposed to agents as tools</a>, an agent can <em>request</em> an action while the action itself runs only after a person approves it. That is RBI&rsquo;s split between autonomous actions and those needing human approval <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 140">¶140</a>, with a recorded decision for reconstruction <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 142">¶142</a>. Two design points from the Guidance: the approver needs <span class="rq">“sufficient information, authority and ability”</span> <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 43">¶43</a>, so put the evidence in the approval message; and decide who may approve, then check how approver identity is enforced in your version. The docs describe this as available from Elastic Stack 9.4, and individual steps can differ in maturity, so confirm for your release.</p>
+<p><strong>11. Testing and evaluation</strong> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 84–88, 99, 134, 166">¶84–88, 99, 134, 166</a>)
+RBI wants testing for fairness, explainability and foreseeable failure <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 85–86">¶85–86</a>, and reassessment after changes <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 99">¶99</a>. Elastic Search Labs has published an <a href="https://www.elastic.co/search-labs/blog/rag-evaluation-elasticsearch-workflows">LLM-as-a-judge evaluation built as a Workflow</a> that scores correctness, faithfulness and context relevance, and describes <a href="https://www.elastic.co/search-labs/blog/ai-agent-evaluation-elastic">how it evaluates its own agent</a>. Run that as a regression suite whenever the model, prompt or retrieval source changes. An LLM judge has its own biases, so pair it with subject-matter-expert review <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 87">¶87</a>.</p>
+<p><strong>12. Residency, certification and deployment choice</strong> (<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 111–114, 119">¶111–114, 119</a>)
+Elastic Cloud Hosted lists <a href="https://www.elastic.co/docs/reference/cloud/cloud-hosted/regions">regions</a> in Mumbai on AWS and GCP and Central India (Pune) on Azure, and Serverless is listed in Mumbai on GCP; region pages change, so check the current one. Self-managed deployment suits banks that need data on their own infrastructure, and a FIPS-compliant mode is documented for self-managed and Kubernetes (ECK) clusters. The <a href="https://www.elastic.co/trust">Trust Center</a> lists Elastic&rsquo;s audit and certification portfolio (including SOC 2 and ISO 27001), with downloadable reports; confirm the current scope there. Treat Elastic like any third party under ¶112–114: do your own assessment, and remember that RBI&rsquo;s outsourcing rules <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 111">¶111</a> stay yours to apply.</p>
+<h3 id="agentic-ai-on-elastic-a-worked-example">Agentic AI on Elastic: a worked example</h3>
+<p>Guidance VII.B is where RBI asks for the most caution, so here is one concrete design. The scenario is an assistant that helps customers and service staff answer &ldquo;why was my card transaction declined?&rdquo;, and, when needed, raise a dispute. It is my illustration, not an RBI example.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Design decision</th>
+          <th>How it looks on Elastic</th>
+          <th>RBI</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Decide the autonomy first.</strong> The agent reads, answers and explains. Anything that changes something (raise a dispute, place a temporary hold) is an <em>action</em> and is not autonomous.</td>
+          <td>Reads happen through read-only tools. Actions exist only as workflow tools (next rows), never as free-form agent abilities.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 138, 140">¶138, 140</a></td>
+      </tr>
+      <tr>
+          <td><strong>Give it explicit, narrow tools.</strong> One read-only, parameterised query over a declines index; one search tool over policy documents.</td>
+          <td><a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/tools">Agent Builder tools</a> (index search, ES|QL, MCP and workflow tools; check the docs for the types in your version).</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 139">¶139</a></td>
+      </tr>
+      <tr>
+          <td><strong>Run it under its own least-privilege identity.</strong> It can read only those indices, only the customer&rsquo;s own records, and not the sensitive fields.</td>
+          <td><a href="https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level">Roles with document- and field-level security</a> and scoped <a href="https://www.elastic.co/docs/deploy-manage/api-keys/elasticsearch-api-keys">API keys</a>; Agent Builder <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/permissions">privileges</a>.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 139, 157">¶139, 157</a></td>
+      </tr>
+      <tr>
+          <td><strong>Put a person in front of every action.</strong> The agent asks for &ldquo;raise dispute&rdquo;; the workflow pauses; an officer sees the case summary and the evidence, then approves, rejects or amends.</td>
+          <td>A <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/agents-and-workflows">workflow tool</a> with a <a href="https://www.elastic.co/docs/explore-analyze/workflows/steps/wait-for-approval"><code>waitForApproval</code></a> or <a href="https://www.elastic.co/docs/explore-analyze/workflows/steps/wait-for-input"><code>waitForInput</code></a> step. Approve runs the action through a connector; reject tells the customer a person will follow up. Decision and approver stay in execution history.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 40–43, 140, 152">¶40–43, 140, 152</a></td>
+      </tr>
+      <tr>
+          <td><strong>Ground every answer.</strong> Retrieve the relevant policy and decline-reason text first, and show the passages used.</td>
+          <td><a href="https://www.elastic.co/docs/solutions/search/hybrid-semantic-text">Hybrid search</a> over governed content.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 133, 143, 150">¶133, 143, 150</a></td>
+      </tr>
+      <tr>
+          <td><strong>Add automated checks and the AI notice.</strong> Stamp the response as AI-generated; log it; run follow-up checks.</td>
+          <td>Agents can be assigned <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/agents-and-workflows">pre-execution and post-execution workflows</a>. Whether a post-execution step can block a reply before the user sees it depends on your design, so test that.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 133, 135, 149">¶133, 135, 149</a></td>
+      </tr>
+      <tr>
+          <td><strong>Make it reconstructable.</strong> Record each turn: question, retrieved passages, tool calls, model and version.</td>
+          <td>Kibana audit events for agent, tool and conversation changes, persisted <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/custom-agents">conversation history</a> and <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/collect-traces">collected traces</a>, plus a data stream you design for model and version.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 142, 166">¶142, 166</a></td>
+      </tr>
+      <tr>
+          <td><strong>Watch for odd behaviour.</strong> Unusual tool-call volume, new query shapes, token spikes, error rates.</td>
+          <td><a href="https://www.elastic.co/docs/solutions/observability/apps/llm-observability">LLM observability</a>, <a href="https://www.elastic.co/docs/explore-analyze/machine-learning/anomaly-detection">anomaly detection</a> and <a href="https://www.elastic.co/docs/explore-analyze/alerting/alerts">alerting</a>.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 141, 167">¶141, 167</a></td>
+      </tr>
+      <tr>
+          <td><strong>Control the knowledge it reads.</strong> Treat the policy index as a change-controlled asset: tight write permissions, alerts on changes.</td>
+          <td>Write privileges in roles; audit events on the index.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 144">¶144</a></td>
+      </tr>
+      <tr>
+          <td><strong>Keep a stop that does not depend on the agent.</strong> Revoke its key; fall back to plain keyword search and a human.</td>
+          <td><a href="https://www.elastic.co/docs/deploy-manage/api-keys/elasticsearch-api-keys">API key</a> invalidation cuts data access independently of the agent; lexical search keeps working without a model.</td>
+          <td><a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 142, 163">¶142, 163</a></td>
+      </tr>
+  </tbody>
+</table>
+<p>What remains yours: the policy on which actions need approval and who may approve <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 40–43">¶40–43</a>, tiering and approving the use case <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 90–91">¶90–91</a>, red-teaming for prompt injection and manipulation <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 158–159">¶158–159</a>, and the customer-facing commitments (a human channel <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 151">¶151</a>, grievance routing <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 153">¶153</a>). Elastic supplies the controls and the evidence; the design decisions in the left-hand column are what make it defensible.</p>
+<h3 id="the-annex-replayed-on-elastic">The Annex, replayed on Elastic</h3>
+<p>Back to RBI&rsquo;s own loan-underwriting example from Part 13. For each of the ten steps, here is what Elastic can support and what stays with your teams.</p>
+<div class="raai-w" data-w="annexel"><noscript>Interactive visual (needs JavaScript): annexel</noscript></div>
+
+<h3 id="the-full-matrix">The full matrix</h3>
+<p>Filter by Guidance, or search for a term.</p>
+<div class="raai-w" data-w="mapping"><noscript><table><thead><tr><th>Guidance</th><th>Paragraphs</th><th>RBI expects</th><th>Elastic capability</th><th>Your part</th><th>Docs</th></tr></thead><tbody><tr><td>II, V, VII, VIII</td><td>40–43, 140, 152</td><td>Human review and approval of AI-initiated actions; reviewers with authority</td><td>Elastic Workflows human-in-the-loop: waitForApproval pauses a run for approve / reject, waitForInput collects a structured decision. Expose the workflow as an Agent Builder tool so the agent can request an action that only runs after approval; decision and approver are recorded in execution history.</td><td>Decide which actions need approval, who may approve, and the time limit.</td><td><a href="https://www.elastic.co/docs/explore-analyze/workflows/authoring-techniques/human-in-the-loop">Human-in-the-loop workflows</a> <a href="https://www.elastic.co/docs/explore-analyze/workflows/steps/wait-for-approval">waitForApproval</a> <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/agents-and-workflows">Agents and workflows</a> </td></tr><tr><td>VII, VIII</td><td>133, 135, 149</td><td>Automated checks; indicate AI-generated content</td><td>Assign pre-execution and post-execution workflows to an agent to stamp an AI notice, log the exchange and run follow-up checks. Test whether a post-execution step can block a reply in your design.</td><td>Decide what the notice says and which checks matter; test your own reply flow.</td><td><a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/agents-and-workflows">Agents and workflows</a> </td></tr><tr><td>V</td><td>84–88, 99, 134, 166</td><td>Testing for faithfulness and relevance; regression after change</td><td>LLM-as-a-judge evaluation built as a Workflow (correctness, faithfulness, context relevance), run on every model, prompt or retrieval change. Pair with expert review.</td><td>Choose the tests, thresholds and reviewers; interpret fairness and explainability.</td><td><a href="https://www.elastic.co/search-labs/blog/rag-evaluation-elasticsearch-workflows">RAG evaluation with Workflows</a> <a href="https://www.elastic.co/search-labs/blog/ai-agent-evaluation-elastic">Agent evaluation</a> </td></tr><tr><td>V, VII, X</td><td>98, 142, 166</td><td>Who changed an agent, tool or instruction; conversation history</td><td>Kibana audit events for creating, updating and deleting agents, tools and skills, and for conversation creation; persisted conversation history; collected agent traces (optionally with the system prompt). Keep your own version record of instructions.</td><td>Keep your own version history of agent instructions; review the audit trail.</td><td><a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/collect-traces">Collect Agent Builder traces</a> <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/custom-agents">Custom agents</a> </td></tr><tr><td>IX, X</td><td>158, 168</td><td>AI-specific threat detection</td><td>Prebuilt detection rules for AI agents and LLM platforms mapped to MITRE ATLAS (announced with Elastic 9.6; confirm in your release notes).</td><td>Tune and triage the rules; run the response process.</td><td><a href="https://elastic.co/security-labs/blog/ai-security-detection-rules-coding-agents-mcp">AI security detection rules</a> <a href="https://elastic.co/security-labs/blog/mitre-atlas-elastic-security-detection-coverage">MITRE ATLAS coverage</a> </td></tr><tr><td>V</td><td>77, 154</td><td>Find and protect PII in free text</td><td>Import an NER model, run it in an ingest pipeline, then redact; custom patterns via the redact processor. Example models detect people, places and organisations, not account numbers.</td><td>Decide which identifiers to protect; add custom patterns for account numbers.</td><td><a href="https://www.elastic.co/docs/explore-analyze/machine-learning/nlp/ml-nlp-ner-example">NER example</a> <a href="https://www.elastic.co/docs/reference/enrich-processor/redact-processor">Redact processor</a> </td></tr><tr><td>VI, IX</td><td>111–114, 119, 157</td><td>Data residency, encryption, certifications; assessing the platform itself</td><td>Hosted regions in Mumbai (AWS, GCP) and Central India (Azure); self-managed for on-prem; customer-managed keys on Cloud Hosted (Enterprise); FIPS mode for self-managed / ECK; Trust Center for certifications. You still assess Elastic as a third party.</td><td>Check certifications against your own requirements; document the assessment.</td><td><a href="https://www.elastic.co/docs/reference/cloud/cloud-hosted/regions">Cloud regions</a> <a href="https://www.elastic.co/docs/deploy-manage/security/encrypt-deployment-with-customer-managed-encryption-key">Customer-managed keys</a> <a href="https://www.elastic.co/trust">Trust Center</a> </td></tr><tr><td>II, VII, IX</td><td>31, 139, 157</td><td>Least-privilege access to data, tools and AI components</td><td>Role-based access control with document- and field-level security; scoped API keys; Agent Builder privileges and MCP tool calls limited to the caller’s permissions.</td><td>Decide who gets which role; review access regularly.</td><td><a href="https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level">Document &amp; field-level security</a> <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/permissions">Agent Builder permissions</a> </td></tr><tr><td>V</td><td>77–80, 119, 154</td><td>Data suitability, provenance, privacy, sensitive data handling</td><td>Ingest pipelines incl. the redact processor to mask sensitive values before indexing; per-index and per-field permissions; choose where data lives (self-managed or cloud region).</td><td>Judge relevance, consent and fairness of the data; a platform cannot.</td><td><a href="https://www.elastic.co/docs/reference/enrich-processor/redact-processor">Redact processor</a> <a href="https://www.elastic.co/docs/deploy-manage/deploy/self-managed">Self-managed deployment</a> </td></tr><tr><td>VII</td><td>131, 133, 143–144</td><td>Reduce hallucination with trusted sources and retrieval; know what influences an output</td><td>Hybrid search (BM25 &#43; vector) with reciprocal rank fusion, semantic_text and reranking retrievers; return the retrieved passages alongside answers.</td><td>Curate the trusted sources; decide what the system may answer.</td><td><a href="https://www.elastic.co/docs/solutions/search/hybrid-semantic-text">Hybrid search with semantic_text</a> <a href="https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-inference">Inference API</a> </td></tr><tr><td>VII</td><td>139–142</td><td>Define agent permissions and tools; reconstruct agent actions</td><td>Agent Builder exposes explicit tools (e.g. ES|QL, index search, MCP); give agents read-only tools; log tool calls and conversations to data streams for reconstruction.</td><td>Decide which tools each agent gets, and keep them read-only where possible.</td><td><a href="https://www.elastic.co/docs/explore-analyze/ai-features/elastic-agent-builder">Agent Builder</a> <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/tools">Tools</a> <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/mcp-server">MCP server</a> </td></tr><tr><td>VII, IX</td><td>142, 163</td><td>Independent ability to suspend or terminate an agent; kill switch</td><td>Invalidate the API key or revoke the role the agent runs under, which cuts its data access immediately. Application-level switches are still yours to build.</td><td>Build any application-level switch; define who can pull the plug and when.</td><td><a href="https://www.elastic.co/docs/deploy-manage/api-keys/elasticsearch-api-keys">API keys</a> </td></tr><tr><td>V, X</td><td>94–97, 166–167</td><td>Monitor performance, drift, anomalies; thresholds and escalation</td><td>LLM observability (latency, token use, errors, prompts/responses) for providers such as Bedrock, Azure OpenAI, Vertex AI; ML anomaly detection; alerting rules; SLOs.</td><td>Set thresholds, owners and escalation paths.</td><td><a href="https://www.elastic.co/docs/solutions/observability/apps/llm-observability">LLM observability</a> <a href="https://www.elastic.co/docs/explore-analyze/machine-learning/anomaly-detection">Anomaly detection</a> <a href="https://www.elastic.co/docs/explore-analyze/alerting/alerts">Alerting</a> <a href="https://www.elastic.co/docs/solutions/observability/incident-management/service-level-objectives-slos">SLOs</a> </td></tr><tr><td>V</td><td>95</td><td>Detect gradual degradation, not just outages</td><td>Model quality is not measured automatically: log evaluation scores or outcome metrics per release, then trend them and alert on deviation.</td><td>Log quality scores per release and set the deviation limits.</td><td><a href="https://www.elastic.co/docs/explore-analyze/machine-learning/anomaly-detection">Anomaly detection</a> </td></tr><tr><td>X</td><td>166, 169–170</td><td>Keep information to investigate; root-cause an incident</td><td>Audit logging for Elasticsearch and Kibana; APM / OpenTelemetry traces; correlate in one place.</td><td>Define what to retain and who investigates; run the root-cause review.</td><td><a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/enable-audit-logging.html">Audit logging</a> <a href="https://www.elastic.co/docs/solutions/observability/apm">APM</a> </td></tr><tr><td>IX, X</td><td>158, 168–170</td><td>Detect manipulation or misuse; manage incidents</td><td>Detection rules and alerts over AI telemetry; cases to track the incident. Elastic’s LLM monitoring material describes watching prompts and responses for sensitive data leaks and prompt injection.</td><td>Define misuse scenarios and the incident process.</td><td><a href="https://www.elastic.co/docs/solutions/security/investigate/cases">Elastic Security cases</a> <a href="https://www.elastic.co/docs/solutions/security/ai">AI-assisted security ops</a> </td></tr><tr><td>V</td><td>100, 102, 106–109</td><td>AI inventory, documentation, version records, revert</td><td>Index inventory and change records as documents; dashboards for owners and tiers; snapshot and restore to roll back retrieval indices. No turnkey “AI registry”.</td><td>Own the inventory content and keep your own version history; no turnkey registry.</td><td><a href="https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore">Snapshot and restore</a> </td></tr><tr><td>V</td><td>104, 109</td><td>Retain records for disputes; period per own policy</td><td>Index lifecycle management and data tiers to retain and age out interaction and decision records on your schedule.</td><td>Set the retention period in your policy.</td><td><a href="https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management">ILM</a> <a href="https://www.elastic.co/docs/manage-data/data-store/data-streams">Data streams</a> </td></tr><tr><td>VI</td><td>120–124</td><td>Avoid concentration; keep alternatives; exit and portability</td><td>Model-agnostic Inference API (swap providers, host your own); deploy self-managed or on a choice of clouds; open APIs and standard data formats. See my LiteLLM post for a private-model example.</td><td>Choose alternative models and exit plans; negotiate the contracts.</td><td><a href="https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-inference">Inference API</a> <a href="/blogs/vector-search-with-litellm-elasticsearch/">LiteLLM &#43; Elasticsearch (my post)</a> </td></tr><tr><td>IX</td><td>162–164</td><td>Operate safely when the model or service is unavailable; test fallbacks</td><td>Replicas and cross-cluster replication for availability; keyword (lexical) search as a fallback when embedding or LLM services fail; snapshots for recovery.</td><td>Define fallbacks and test them regularly.</td><td><a href="https://www.elastic.co/docs/deploy-manage/tools/cross-cluster-replication">Cross-cluster replication</a> </td></tr><tr><td>III, IV</td><td>49, 59–60</td><td>Sandboxes; Indian-language and voice access</td><td>Separate deployments or Spaces for experiments; multilingual embedding models via the Inference API for Indian-language retrieval.</td><td>Decide who may experiment and under what rules.</td><td><a href="https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-inference">Inference API</a> </td></tr><tr><td>VIII</td><td>149–153</td><td>Disclose AI, explain, human channel, grievance</td><td>Record the disclosure shown, the passages behind an explanation, each hand-off to a person and each override; route escalations through a human-in-the-loop step; tag AI-related complaints so reviewers and audit can search them. The duty itself, the human channel and grievance routing stay with your teams.</td><td>The disclosure duty, the human channel and the grievance process.</td><td></td></tr><tr><td>II</td><td>18–45</td><td>Strategy, policy, appetite, three lines, tiering</td><td>The decisions are the Board’s. Hold the inventory, approvals and exceptions as indexed records; build Board and second-line dashboards (tier, owner, incidents); make the policy searchable for staff.</td><td>The decisions themselves: policy, appetite, three lines of defence, tiering.</td><td></td></tr></tbody></table></noscript></div>
+
+<h3 id="what-stays-with-people-and-how-elastic-still-helps">What stays with people, and how Elastic still helps</h3>
+<p>Some things Elastic should not decide for you. But &ldquo;not a feature&rdquo; does not mean &ldquo;no help&rdquo;:</p>
+<ul>
+<li><strong>Risk appetite, approvals and policy (Guidance II).</strong> The decisions are the Board&rsquo;s. Elastic can run the approval step (a Workflow with <code>waitForApproval</code> for onboarding a new AI use case), hold the inventory and approval records as indexed documents, show tiers, owners and open exceptions on a Board dashboard, and make the policy searchable for staff.</li>
+<li><strong>Fairness and accuracy (Guidance V).</strong> No platform certifies a model as fair. You can run evaluation workflows on every change, store results per release, compute outcome differences by customer cohort with ES|QL aggregations, and alert when a gap widens, so a person reviews it early.</li>
+<li><strong>Customer disclosure, escalation and grievances (Guidance VIII).</strong> The duties are yours, and so is the human channel. Elastic can stamp the AI notice (pre- and post-execution workflows), route escalations to a person with an approval or input step, record each hand-off and override, and track AI-related complaints in a searchable history for reviewers and audit.</li>
+<li><strong>Contracts and due diligence (Guidance VI).</strong> Negotiation is yours. A vendor register index (provider, model, version, data flows, conditions, review dates) with alerts on review dates turns the contract into something you can monitor, and recording model version on every interaction shows what changed when.</li>
+</ul>
+<p>The principle: Elastic cannot make the decision for you, but it can run the approval, hold the record and make the decision <strong>provable</strong>.</p>
+<hr>
+<h2 id="questions-bankers-ask">Questions bankers ask</h2>
+
+<h3>Is the RBI AI guidance mandatory?</h3>
+<p>The Guidance describes itself as voluntary and non-prescriptive (¶4). It does, however, point to frameworks that are binding, such as the Outsourcing Master Direction (¶111), the Model Risk Management Guidance (¶70), the DPDP Act (¶77) and cyber and IT governance requirements (¶155).</p>
+<h3>What is the RAAI Guidance?</h3>
+<p>It is the Guidance on Responsible Adoption of Artificial Intelligence in the Financial Sector, 2026 (RBI/2026-27/327, 10 December 2026). It has 175 numbered paragraphs, 7 sutras (guiding principles) and 10 Guidance areas, plus a glossary and a worked example on loan underwriting.</p>
+<h3>Who is accountable when a vendor&#39;s AI makes a mistake?</h3>
+<p>The institution that deployed the AI. RBI states that it remains fully accountable to its customers regardless of the terms of its arrangement with a vendor (¶117). Contracts and due diligence help, but they do not move the accountability.</p>
+<h3>Does the RBI require a kill switch for AI?</h3>
+<p>Not as a blanket rule. The Guidance asks for an independent ability to suspend or terminate where warranted (¶142, ¶163). Some summaries flatten this into an absolute requirement; the text is more conditional.</p>
+<h3>Does every AI decision need a human in the loop?</h3>
+<p>No. The Guidance ties the level of human oversight to risk and materiality, with stronger review for higher-impact uses and for AI-initiated actions (¶40–43, ¶140, ¶152). The Annex shows the idea with a loan-underwriting example.</p>
+<h3>Do banks need an AI inventory?</h3>
+<p>Yes. The Guidance expects a maintained inventory of AI systems with ownership, documentation and version records (¶106–109), and records retained long enough to handle disputes, with the period set by the institution&#39;s own policy (¶104, ¶109).</p>
+<h3>What must banks tell customers about AI?</h3>
+<p>Customers should be told when they are dealing with AI, be able to get an explanation, reach a human, and raise a grievance (¶149–153).</p>
+<h3>Can Elastic help with RBI AI compliance?</h3>
+<p>Elastic provides capabilities and evidence for many expectations, such as grounded retrieval, role-based access, audit trails, observability, human-in-the-loop workflows and retention. The decisions, thresholds and policies stay with the bank. The full matrix in Part 15 shows both sides row by row.</p>
+
+<h2 id="closing-thought">Closing thought</h2>
+<p>RBI could have written a prohibition list. It wrote something harder to follow and more useful: a way of thinking. Know what AI you run. Tier it by consequence. Test it as a system, not a model. Keep a human who can truly intervene. Be able to stop it. Be able to show your work. And remember that the responsibility, in the words of <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 117">¶117</a>, does not travel with the vendor.</p>
+<p>Banks that treat this as a checklist will do the minimum. Those that treat it as an operating model will find that governance is what lets them ship faster.</p>
+<p>If you spot something I have misread, tell me. RBI itself invites feedback at the address in <a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: 13">¶13</a>, and I expect this document to evolve.</p>
+<hr>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p><strong>RBI and government</strong></p>
+<ul>
+<li><a href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&amp;Mode=0">Guidance on Responsible Adoption of AI (RAAI Guidance) in the Financial Sector, 2026</a>: RBI/2026-27/327, 10 December 2026 (primary source for every ¶ citation)</li>
+<li><a href="https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF">Report of the FREE-AI Committee, 13 August 2025</a> and <a href="https://rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1306">RBI publication page</a></li>
+<li><a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf">India AI Governance Guidelines (PIB)</a>, cited in footnote 2 of the Guidance</li>
+<li><a href="https://www.fsb.org/uploads/P151026-1.pdf">FSB Sound Practices for Responsible Adoption of AI</a>, cited in footnote 3 of the Guidance</li>
+</ul>
+<p><strong>Commentary</strong></p>
+<ul>
+<li><a href="https://newsonair.gov.in/rbi-issues-framework-for-responsible-adoption-of-ai-in-financial-sector/">News On AIR: RBI issues framework for responsible adoption of AI in financial sector</a></li>
+<li><a href="https://dev.to/habib7442/rbis-new-ai-rulebook-for-banks-what-changes-for-you-your-bank-and-every-fintech-in-india-1gk3">DEV Community: RBI&rsquo;s New AI Rulebook for Banks</a> (secondary; its summary is simplified, so verify against the RBI text)</li>
+</ul>
+<p><strong>Elastic documentation referenced</strong></p>
+<ul>
+<li>Search and AI
+<ul>
+<li><a href="https://www.elastic.co/docs/solutions/search/hybrid-semantic-text">Hybrid search with semantic_text</a></li>
+<li><a href="https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-inference">Inference API</a></li>
+<li><a href="https://www.elastic.co/search-labs/blog/jina-rerankers-elastic-inference-service">Jina rerankers on the Elastic Inference Service</a></li>
+<li><a href="https://www.elastic.co/docs/explore-analyze/query-filter/languages/esql">ES|QL</a></li>
+<li><a href="https://www.elastic.co/docs/explore-analyze/machine-learning/nlp/ml-nlp-ner-example">Named entity recognition</a> and <a href="https://www.elastic.co/docs/reference/enrich-processor/redact-processor">Redact processor</a></li>
+</ul>
+</li>
+<li>Agents and automation
+<ul>
+<li><a href="https://www.elastic.co/docs/explore-analyze/ai-features/elastic-agent-builder">Elastic Agent Builder</a>: <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/permissions">Permissions</a>, <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/tools">Tools</a>, <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/custom-agents">Custom agents</a>, <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/mcp-server">MCP server</a>, <a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/collect-traces">Collect traces</a></li>
+<li><a href="https://www.elastic.co/docs/explore-analyze/workflows/steps">Workflow steps</a>, <a href="https://www.elastic.co/docs/explore-analyze/workflows/authoring-techniques/human-in-the-loop">Human-in-the-loop workflows</a>, <a href="https://www.elastic.co/docs/explore-analyze/workflows/steps/wait-for-approval">waitForApproval</a>, <a href="https://www.elastic.co/docs/explore-analyze/workflows/steps/wait-for-input">waitForInput</a></li>
+<li><a href="https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/agents-and-workflows">Connect agents and workflows</a></li>
+<li><a href="https://www.elastic.co/search-labs/blog/rag-evaluation-elasticsearch-workflows">RAG evaluation with Workflows</a> and <a href="https://www.elastic.co/search-labs/blog/ai-agent-evaluation-elastic">Agent evaluation</a> (Elastic Search Labs)</li>
+</ul>
+</li>
+<li>Observability
+<ul>
+<li><a href="https://www.elastic.co/docs/solutions/observability/apps/llm-observability">LLM observability</a> and <a href="https://www.elastic.co/docs/reference/opentelemetry/use-cases/llms/">LLM observability with Elastic OpenTelemetry</a></li>
+<li><a href="https://www.elastic.co/docs/solutions/observability/apm">APM</a></li>
+<li><a href="https://www.elastic.co/docs/explore-analyze/machine-learning/anomaly-detection">Anomaly detection</a>, <a href="https://www.elastic.co/docs/explore-analyze/alerting/alerts">Alerting</a>, <a href="https://www.elastic.co/docs/solutions/observability/incident-management/service-level-objectives-slos">SLOs</a></li>
+</ul>
+</li>
+<li>Security
+<ul>
+<li><a href="https://elastic.co/security-labs/blog/ai-security-detection-rules-coding-agents-mcp">AI security detection rules</a> and <a href="https://elastic.co/security-labs/blog/mitre-atlas-elastic-security-detection-coverage">MITRE ATLAS coverage</a> (Elastic Security Labs)</li>
+<li><a href="https://www.elastic.co/docs/solutions/security/investigate/cases">Cases</a> and <a href="https://www.elastic.co/docs/solutions/security/ai/attack-discovery">Attack Discovery</a></li>
+<li><a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/enable-audit-logging.html">Audit logging</a></li>
+</ul>
+</li>
+<li>Governance and data protection
+<ul>
+<li><a href="https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level">Document &amp; field-level security</a>, <a href="https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/user-authentication">User authentication</a>, <a href="https://www.elastic.co/docs/deploy-manage/api-keys/elasticsearch-api-keys">API keys</a></li>
+<li><a href="https://www.elastic.co/docs/deploy-manage/security/encrypt-deployment-with-customer-managed-encryption-key">Customer-managed encryption keys</a></li>
+<li><a href="https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management">ILM</a>, <a href="https://www.elastic.co/docs/manage-data/lifecycle/data-tiers">Data tiers</a>, <a href="https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore/searchable-snapshots">Searchable snapshots</a></li>
+<li><a href="https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore">Snapshot and restore</a>, <a href="https://www.elastic.co/docs/deploy-manage/tools/cross-cluster-replication">Cross-cluster replication</a>, <a href="https://www.elastic.co/docs/deploy-manage/remote-clusters">Remote clusters</a></li>
+</ul>
+</li>
+<li>Deployment and assurance
+<ul>
+<li><a href="https://www.elastic.co/docs/reference/cloud/cloud-hosted/regions">Elastic Cloud Hosted regions</a>, <a href="https://www.elastic.co/docs/deploy-manage/deploy/self-managed">Self-managed deployment</a>, <a href="https://www.elastic.co/trust">Trust Center</a></li>
+</ul>
+</li>
+</ul>
+<p><em>This post reflects my personal reading of a public regulatory document and is not legal, regulatory or compliance advice. Capabilities and licensing of any product vary by version and subscription; confirm against current documentation.</em></p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

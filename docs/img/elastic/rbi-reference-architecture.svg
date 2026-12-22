@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 892" width="1200" height="892" font-family="Inter, Helvetica Neue, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Reference architecture: governed AI on Elastic, mapped to RBI RAAI Guidance paragraphs</title>
+<desc id="d">Enterprise data flows through ingest and redaction into Elasticsearch (access control, grounded retrieval, index of record), then to an agent and models. Actions go through a Workflows human approval step before reaching customers and officers. Observability, security and resilience span all layers, deployed on Elastic Cloud or self-managed.</desc>
+<defs><marker id="rbi-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B64DD"/></marker><marker id="rbi-ahs" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0L0 5L10 10z" fill="#0B64DD"/></marker></defs>
+<rect width="1200" height="892" rx="18" fill="#FFFFFF"/>
+<rect width="1200" height="6" rx="3" fill="#0B64DD"/>
+<text x="30" y="46" font-size="26" font-weight="800" fill="#1C1E23" text-anchor="start">Reference pattern: governed AI on Elastic</text>
+<text x="30" y="70" font-size="15" font-weight="400" fill="#69707D" text-anchor="start">Numbers 1 to 9 show which lifecycle stage each block supports. Pills show the RBI paragraphs.</text>
+<image href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMTcxLjM4IiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiA8ZGVmcz4KICA8c3R5bGU+CiAgIC5jbHMtMXtmaWxsOiNmZmY7fS5jbHMtMntmaWxsOiNmZWM1MTQ7fS5jbHMtM3tmaWxsOiMwMGJmYjM7fS5jbHMtNHtmaWxsOiNmMDRlOTg7fS5jbHMtNXtmaWxsOiMxYmE5ZjU7fS5jbHMtNntmaWxsOiM5M2M5MGU7fS5jbHMtN3tmaWxsOiMwN2M7fS5jbHMtOHtmaWxsOiMxYzFlMjM7fQogIDwvc3R5bGU+CiA8L2RlZnM+CiA8dGl0bGU+CiAgbG9nby1lbGFzdGljLWhvcml6b250YWwtY29sb3IKIDwvdGl0bGU+CiA8ZyBpZD0ibG9nby1lbGFzdGljLWhvcml6b250YWwtY29sb3IiPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE3Mi4wNSw4OS43OWEzMy44NSwzMy44NSwwLDAsMC0yMi4zOS0zMS45Myw0OC4xMSw0OC4xMSwwLDAsMCwuOS05LjI1LDQ4LjU5LDQ4LjU5LDAsMCwwLTg4LTI4LjQ1LDI1LjgxLDI1LjgxLDAsMCwwLTQwLDI5LjRBMzQuMzEsMzQuMzEsMCwwLDAsMCw4MS42MmEzMy44OCwzMy44OCwwLDAsMCwyMi41LDMyLDQ5LjczLDQ5LjczLDAsMCwwLS44OSw5LjI0LDQ4LjQ2LDQ4LjQ2LDAsMCwwLDg3Ljg2LDI4LjI2LDI1Ljc3LDI1Ljc3LDAsMCwwLDQwLTI5LjI5LDM0LjI5LDM0LjI5LDAsMCwwLDIyLjU3LTMyLjA2Ij4KICA8L3BhdGg+CiAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNjcuNjQsNzMuODEsMTA1LjI5LDkxbDM4LTMzLjI4YTQyLDQyLDAsMCwwLC44MS04LjM0LDQyLjQ2LDQyLjQ2LDAsMCwwLTc3LjQ4LTI0TDYwLjI5LDU4LjEyWiI+CiAgPC9wYXRoPgogIDxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTI4LjY3LDExMy42OGE0My4xNCw0My4xNCwwLDAsMC0uODMsOC40Nyw0Mi41Nyw0Mi41NywwLDAsMCw3Ny43NywyMy45NGw2LjI3LTMyLjY3LTguMzctMTZMNjUuNzIsODAuMloiPgogIDwvcGF0aD4KICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yOC40NCw0OC41M2wyNS44LDYuMDksNS42NS0yOS4zNEEyMC4zOCwyMC4zOCwwLDAsMCwyOC40NCw0OC41MyI+CiAgPC9wYXRoPgogIDxwYXRoIGNsYXNzPSJjbHMtNSIgZD0iTTI2LjIsNTQuNjdhMjguNzQsMjguNzQsMCwwLDAtMTkuNTUsMjdBMjguNDQsMjguNDQsMCwwLDAsMjUsMTA4LjI4bDM2LjItMzIuNzItNi42NS0xNC4yWiI+CiAgPC9wYXRoPgogIDxwYXRoIGNsYXNzPSJjbHMtNiIgZD0iTTExMi4yMywxNDYuMDlhMjAuMzUsMjAuMzUsMCwwLDAsMzEuMzktMjMuMmwtMjUuNzgtNloiPgogIDwvcGF0aD4KICA8cGF0aCBjbGFzcz0iY2xzLTciIGQ9Ik0xMTcuNDcsMTEwLjFsMjguMzgsNi42M2EyOC43LDI4LjcsMCwwLDAsMTkuNTUtMjcsMjguNDEsMjguNDEsMCwwLDAtMTguMzQtMjYuNTRMMTA5Ljk0LDk1LjY5WiI+CiAgPC9wYXRoPgogIDxwYXRoIGNsYXNzPSJjbHMtOCIgZD0iTTI0MC41NiwxMjAuNGwzLjQ0LS4zNS4yNCw3YTE3MSwxNzEsMCwwLDEtMjMuMTIsMS45cS0xMi44LDAtMTguMTQtNy40MXQtNS4zMy0yMy4wNnEwLTMxLjE3LDI0Ljc4LTMxLjE4LDEyLDAsMTcuOSw2Ljd0NS45MiwyMWwtLjQ3LDYuNzZIMjA2LjY2cTAsOS44NCwzLjU2LDE0LjU4dDEyLjM4LDQuNzRRMjMxLjQ0LDEyMS4xMSwyNDAuNTYsMTIwLjRabS0zLjItMjUuNzJxMC0xMC45MS0zLjQ5LTE1LjQxdC0xMS4zOC00LjUxcS03Ljg5LDAtMTEuODYsNC43NHQtNC4wOSwxNS4xOFoiPgogIDwvcGF0aD4KICA8cGF0aCBjbGFzcz0iY2xzLTgiIGQ9Ik0yNTguNjUsMTI4LjQ4di03OGg4Ljg5djc4WiI+CiAgPC9wYXRoPgogIDxwYXRoIGNsYXNzPSJjbHMtOCIgZD0iTTMyMy41Myw4Ni4zOHYyOS45YzAsMyw3LjM4LDIuODQsNy4zOCwyLjg0bC0uNDUsNy44NmMtNi4yNSwwLTExLjQyLjUyLTE0LjUyLTIuNDlhNTEuNzEsNTEuNzEsMCwwLDEtMjEuMzMsNC40NXEtOC4xNywwLTEyLjQ1LTQuNjNUMjc3Ljg5LDExMXEwLTguNjYsNC4zOS0xMi43NXQxMy43NS01bDE4LjYxLTEuNzd2LTUuMXEwLTYtMi42LTguNjZhOS42NSw5LjY1LDAsMCwwLTcuMTItMi42bC0yMy4zNiwwVjY3LjI5aDIyLjc3cTEwLjA4LDAsMTQuNjQsNC42M1QzMjMuNTMsODYuMzhaTTI4NywxMTAuNTZxMCwxMC45MSw5LDEwLjkxYTQ3LjkzLDQ3LjkzLDAsMCwwLDE1Ljg5LTIuNzNsMi43Mi0uOTVWOTguMjNMMjk3LjEsOTkuODlxLTUuMzQuNDgtNy43MSwzLjA4VDI4NywxMTAuNTZaIj4KICA8L3BhdGg+CiAgPHBhdGggY2xhc3M9ImNscy04IiBkPSJNMzU4LjI0LDc1LjI0cS0xMi45MywwLTEyLjkzLDksMCw0LjE2LDMsNS44N3QxMy41MSwzLjU2cTEwLjU2LDEuODUsMTQuOTQsNS4xNnQ0LjM5LDEyLjQ0cTAsOS4xNC01Ljg3LDEzLjR0LTE3LjEzLDQuMjdjLTQuOSwwLTIxLjI2LTEuODItMjEuMjYtMS44MmwuNDgtNy43YzkuNC45LDE2LjE5LDEuNTcsMjAuNzgsMS41N3M4LjA4LS43MywxMC40OS0yLjE5LDMuNjEtMy45MSwzLjYxLTcuMzUtMS01Ljc3LTMuMDgtNy02LjU2LTIuMzktMTMuNTEtMy41LTExLjktMi43My0xNC44Mi00Ljg2LTQuMzktNi4wOS00LjM5LTExLjg2LDItMTAsNi4xMS0xMi44LDkuMTUtNC4xNSwxNS4yMy00LjE1YzQuODIsMCwyMS41NSwxLjIzLDIxLjU1LDEuMjN2Ny43NUMzNzAuNTEsNzUuODcsMzYzLjI5LDc1LjI0LDM1OC4yNCw3NS4yNFoiPgogIDwvcGF0aD4KICA8cGF0aCBjbGFzcz0iY2xzLTgiIGQ9Ik00MjQsNzYuMThINDA1LjE1djI4LjM0cTAsMTAuMTksMS40OCwxMy4zOWMxLDIuMTQsMy4zNCwzLjIsNy4wNSwzLjJsMTAuNTUtLjcxLjYsNy4zNWE4MS4yOCw4MS4yOCwwLDAsMS0xMi4xLDEuMzFxLTkuMjQsMC0xMi44LTQuNTF0LTMuNTUtMTcuMTlWNzYuMThIMzg4di03LjdoOC40MlY1MC4zNGg4Ljc3VjY4LjQ4SDQyNFoiPgogIDwvcGF0aD4KICA8cGF0aCBjbGFzcz0iY2xzLTgiIGQ9Ik00MzYuMzYsNjAuOTFWNTAuNTloOC44OVY2MC45MVptMCw2Ny41N3YtNjBoOC44OXY2MFoiPgogIDwvcGF0aD4KICA8cGF0aCBjbGFzcz0iY2xzLTgiIGQ9Ik00ODMuNzYsNjcuMjlBMTAyLjYyLDEwMi42MiwwLDAsMSw0OTcsNjguNzJsMi44NC4zNS0uMzUsNy4yM2ExMzkuMTgsMTM5LjE4LDAsMCwwLTE0LTEuMDZxLTEwLjA4LDAtMTMuNjksNC44dC0zLjYyLDE3Ljc4cTAsMTMsMy4zOCwxOC4wOFQ0ODUuNjYsMTIxbDE0LTEuMDYuMzYsNy4zNWExMjIuOTQsMTIyLjk0LDAsMCwxLTE2LjQ4LDEuNjZxLTEzLjg2LDAtMTkuMTQtNy4xMnQtNS4yOC0yNHEwLTE2Ljg5LDUuNjktMjMuNzFUNDgzLjc2LDY3LjI5WiI+CiAgPC9wYXRoPgogPC9nPgo8L3N2Zz4=" x="1040" y="26" width="130" height="44.5588"/>
+<text x="30" y="104" font-size="15" font-weight="700" fill="#69707D" text-anchor="start">AI lifecycle, Guidance V (paragraphs 68 to 109)</text>
+<g data-s="1">
+<rect x="30.0" y="114" width="121.3" height="98" rx="12" fill="#F5F7FA" stroke="#E3E8F2" stroke-width="1.5"/>
+<circle cx="50.0" cy="136" r="12" fill="#0B64DD"/>
+<text x="50.0" y="141" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="68.0" y="141" font-size="15" font-weight="800" fill="#1C1E23" text-anchor="start">Use case</text>
+<text x="42.0" y="166" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">Inventory</text>
+<text x="42.0" y="186" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">approval</text>
+</g>
+<g data-s="2">
+<rect x="157.3" y="114" width="121.3" height="98" rx="12" fill="#F5F7FA" stroke="#E3E8F2" stroke-width="1.5"/>
+<circle cx="177.3" cy="136" r="12" fill="#0B64DD"/>
+<text x="177.33333333333331" y="141" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="195.33333333333331" y="141" font-size="15" font-weight="800" fill="#1C1E23" text-anchor="start">Data</text>
+<text x="169.33333333333331" y="166" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">Ingest</text>
+<text x="169.33333333333331" y="186" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">access control</text>
+</g>
+<g data-s="3">
+<rect x="284.7" y="114" width="121.3" height="98" rx="12" fill="#F5F7FA" stroke="#E3E8F2" stroke-width="1.5"/>
+<circle cx="304.7" cy="136" r="12" fill="#0B64DD"/>
+<text x="304.66666666666663" y="141" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="322.66666666666663" y="141" font-size="15" font-weight="800" fill="#1C1E23" text-anchor="start">Build</text>
+<text x="296.66666666666663" y="166" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">Retrieval</text>
+<text x="296.66666666666663" y="186" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">agent</text>
+</g>
+<g data-s="4">
+<rect x="412.0" y="114" width="121.3" height="98" rx="12" fill="#F5F7FA" stroke="#E3E8F2" stroke-width="1.5"/>
+<circle cx="432.0" cy="136" r="12" fill="#0B64DD"/>
+<text x="432.0" y="141" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="450.0" y="141" font-size="15" font-weight="800" fill="#1C1E23" text-anchor="start">Test</text>
+<text x="424.0" y="166" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">Evaluation</text>
+<text x="424.0" y="186" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">workflows</text>
+</g>
+<g data-s="5">
+<rect x="539.3" y="114" width="121.3" height="98" rx="12" fill="#F5F7FA" stroke="#E3E8F2" stroke-width="1.5"/>
+<circle cx="559.3" cy="136" r="12" fill="#0B64DD"/>
+<text x="559.3333333333333" y="141" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="577.3333333333333" y="141" font-size="15" font-weight="800" fill="#1C1E23" text-anchor="start">Approve</text>
+<text x="551.3333333333333" y="166" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">Human approval</text>
+</g>
+<g data-s="6">
+<rect x="666.7" y="114" width="121.3" height="98" rx="12" fill="#F5F7FA" stroke="#E3E8F2" stroke-width="1.5"/>
+<circle cx="686.7" cy="136" r="12" fill="#0B64DD"/>
+<text x="686.6666666666666" y="141" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="704.6666666666666" y="141" font-size="15" font-weight="800" fill="#1C1E23" text-anchor="start">Monitor</text>
+<text x="678.6666666666666" y="166" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">Observe layer</text>
+</g>
+<g data-s="7">
+<rect x="794.0" y="114" width="121.3" height="98" rx="12" fill="#F5F7FA" stroke="#E3E8F2" stroke-width="1.5"/>
+<circle cx="814.0" cy="136" r="12" fill="#0B64DD"/>
+<text x="814.0" y="141" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="832.0" y="141" font-size="15" font-weight="800" fill="#1C1E23" text-anchor="start">Change</text>
+<text x="806.0" y="166" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">Audit</text>
+<text x="806.0" y="186" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">change log</text>
+</g>
+<g data-s="8">
+<rect x="921.3" y="114" width="121.3" height="98" rx="12" fill="#F5F7FA" stroke="#E3E8F2" stroke-width="1.5"/>
+<circle cx="941.3" cy="136" r="12" fill="#0B64DD"/>
+<text x="941.3333333333333" y="141" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="959.3333333333333" y="141" font-size="15" font-weight="800" fill="#1C1E23" text-anchor="start">Suspend</text>
+<text x="933.3333333333333" y="166" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">Key revocation</text>
+<text x="933.3333333333333" y="186" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">fallback</text>
+</g>
+<g data-s="9">
+<rect x="1048.7" y="114" width="121.3" height="98" rx="12" fill="#F5F7FA" stroke="#E3E8F2" stroke-width="1.5"/>
+<circle cx="1068.7" cy="136" r="12" fill="#0B64DD"/>
+<text x="1068.6666666666665" y="141" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">9</text>
+<text x="1086.6666666666665" y="141" font-size="15" font-weight="800" fill="#1C1E23" text-anchor="start">Inventory</text>
+<text x="1060.6666666666665" y="166" font-size="13.5" font-weight="400" fill="#1C1E23" text-anchor="start">Index of record</text>
+</g>
+<g transform="translate(0,124)">
+<g data-k="src">
+<rect x="30" y="100" width="150" height="330" rx="14" fill="#FFFFFF" stroke="#E3E8F2" stroke-width="1.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzQzODVfMTgzKSI+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMCAzQzAgMS4zNDMxNSAxLjM0MzE1IDAgMyAwSDI5QzMwLjY1NjkgMCAzMiAxLjM0MzE1IDMyIDNWN0MzMiA4LjY1Njg1IDMwLjY1NjkgMTAgMjkgMTBIM0MxLjM0MzE1IDEwIDAgOC42NTY4NSAwIDdWM1pNMyAyQzIuNDQ3NzIgMiAyIDIuNDQ3NzIgMiAzVjdDMiA3LjU1MjI5IDIuNDQ3NzIgOCAzIDhIMjlDMjkuNTUyMyA4IDMwIDcuNTUyMjkgMzAgN1YzQzMwIDIuNDQ3NzIgMjkuNTUyMyAyIDI5IDJIM1oiIGZpbGw9IiMxMDFDM0YiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDE0QzAgMTIuMzQzMSAxLjM0MzE1IDExIDMgMTFIMjlDMzAuNjU2OSAxMSAzMiAxMi4zNDMxIDMyIDE0VjE4QzMyIDE5LjY1NjkgMzAuNjU2OSAyMSAyOSAyMUgzQzEuMzQzMTUgMjEgMCAxOS42NTY5IDAgMThWMTRaTTMgMTNDMi40NDc3MiAxMyAyIDEzLjQ0NzcgMiAxNFYxOEMyIDE4LjU1MjMgMi40NDc3MiAxOSAzIDE5SDI5QzI5LjU1MjMgMTkgMzAgMTguNTUyMyAzMCAxOFYxNEMzMCAxMy40NDc3IDI5LjU1MjMgMTMgMjkgMTNIM1oiIGZpbGw9IiMxMDFDM0YiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDI1QzAgMjMuMzQzMSAxLjM0MzE1IDIyIDMgMjJIMjlDMzAuNjU2OSAyMiAzMiAyMy4zNDMxIDMyIDI1VjI5QzMyIDMwLjY1NjkgMzAuNjU2OSAzMiAyOSAzMkgzQzEuMzQzMTUgMzIgMCAzMC42NTY5IDAgMjlWMjVaTTMgMjRDMi40NDc3MiAyNCAyIDI0LjQ0NzcgMiAyNVYyOUMyIDI5LjU1MjMgMi40NDc3MiAzMCAzIDMwSDI5QzI5LjU1MjMgMzAgMzAgMjkuNTUyMyAzMCAyOVYyNUMzMCAyNC40NDc3IDI5LjU1MjMgMjQgMjkgMjRIM1oiIGZpbGw9IiMxMDFDM0YiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik03IDUuNUg0VjMuNUg3VjUuNVoiIGZpbGw9IiMwQjY0REQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik03IDE2LjVINFYxNC41SDdWMTYuNVoiIGZpbGw9IiMwQjY0REQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik03IDI3LjVINFYyNS41SDdWMjcuNVoiIGZpbGw9IiMwQjY0REQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMSA1LjVIOVYzLjVIMTFWNS41WiIgZmlsbD0iIzBCNjRERCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTExIDE2LjVIOVYxNC41SDExVjE2LjVaIiBmaWxsPSIjMEI2NEREIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTEgMjcuNUg5VjI1LjVIMTFWMjcuNVoiIGZpbGw9IiMwQjY0REQiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF80Mzg1XzE4MyI+CjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" x="81.0" y="114" width="48" height="48"/>
+<text x="105.0" y="180" font-size="18" font-weight="800" fill="#1C1E23" text-anchor="middle">Your data</text>
+<text x="105.0" y="206" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Core banking</text>
+<text x="105.0" y="228" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">CRM · documents</text>
+<text x="105.0" y="250" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Policies · tickets</text>
+<text x="105.0" y="272" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Logs · telemetry</text>
+<rect x="74.2" y="396" width="62" height="22" rx="11" fill="#E3E8F2"/>
+<text x="82.2" y="412" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶77–80</text>
+<circle cx="167" cy="121" r="11" fill="#0B64DD"/>
+<text x="167" y="126" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+</g>
+<path d="M182 265L203 265" stroke="#0B64DD" stroke-width="3" fill="none" marker-end="url(#rbi-ah)"/>
+<g data-k="ing">
+<rect x="205" y="100" width="150" height="330" rx="14" fill="#FFFFFF" stroke="#E3E8F2" stroke-width="1.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzQzNzFfMjI0OSkiPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTEyLjAyNDkgMS41Njk3NkMxMi4yMDAxIDAuNjU4ODAxIDEyLjk5NzIgMCAxMy45MjUxIDBIMTguMDc0QzE5LjAwMTkgMCAxOS43OTkgMC42NTg4MDIgMTkuOTc0MiAxLjU2OTc2TDIwLjY0MTYgNS4wNDAzOUMyMS41NDM1IDUuNDI1OSAyMi4zODc3IDUuOTE5MzMgMjMuMTU4MyA2LjUwNDIzTDI2LjUwODggNS4zNDI5NUMyNi41MDg3IDUuMzQzIDI2LjUwOSA1LjM0MjkgMjYuNTA4OCA1LjM0Mjk1QzI3LjM4NTIgNS4wMzg5OCAyOC4zNTQ5IDUuMzk5ODEgMjguODE4NyA2LjIwMzY1QzI4LjgxODYgNi4yMDM0OSAyOC44MTg4IDYuMjAzODIgMjguODE4NyA2LjIwMzY1TDMwLjg5MzEgOS43OTYzMUMzMS4zNTY5IDEwLjYgMzEuMTg1MyAxMS42MTk2IDMwLjQ4MzkgMTIuMjI2OUwyNy43ODk2IDE0LjU1OTVDMjcuODQ3MyAxNS4wMzA2IDI3Ljg3ODEgMTUuNTExMiAyNy44NzgxIDE2LjAwMDJDMjcuODc4MSAxNi40ODkgMjcuODQ3MyAxNi45Njk0IDI3Ljc4OTYgMTcuNDQwNUwzMC40ODM2IDE5Ljc3MjhDMzAuNDgzNiAxOS43NzI4IDMwLjQ4MzcgMTkuNzcyOSAzMC40ODM2IDE5Ljc3MjhDMzEuMTg1MyAyMC4zODAxIDMxLjM1NyAyMS40MDA0IDMwLjg5MyAyMi4yMDM3TDI4LjgxODkgMjUuNzk2MUMyOC44MTg5IDI1Ljc5NjIgMjguODE5IDI1Ljc5NiAyOC44MTg5IDI1Ljc5NjFDMjguMzU1MyAyNi41OTkzIDI3LjM4NiAyNi45NjEzIDI2LjUwOTMgMjYuNjU3MkMyNi41MDkxIDI2LjY1NzIgMjYuNTA5NCAyNi42NTczIDI2LjUwOTMgMjYuNjU3MkwyMy4xNTgyIDI1LjQ5NThDMjIuMzg3NyAyNi4wODA1IDIxLjU0MzYgMjYuNTc0IDIwLjY0MTYgMjYuOTU5NkwxOS45NzQyIDMwLjQzMDRDMTkuNzk4OSAzMS4zNDEyIDE5LjAwMTcgMzIgMTguMDc0IDMySDEzLjkyNTFDMTIuOTk3NCAzMiAxMi4yMDAyIDMxLjM0MTMgMTIuMDI0OSAzMC40MzA1TDExLjM2NCAyNi45OTI2QzEwLjQ0MTUgMjYuNjA2MSA5LjU3ODMyIDI2LjEwNyA4Ljc5MTYgMjUuNTEyOUw1LjQ5MDI4IDI2LjY1NzFDNC42MTMxNyAyNi45NjEzIDMuNjQ0MDQgMjYuNTk5MyAzLjE4MDQgMjUuNzk2NEwxLjEwNjA5IDIyLjIwMzdDMC42NDIxNTQgMjEuNDAwNCAwLjgxMzY1NCAyMC4zODAzIDEuNTE1MzIgMTkuNzczQzEuNTE1MjcgMTkuNzczIDEuNTE1MzggMTkuNzcyOSAxLjUxNTMyIDE5Ljc3M0w0LjE0NTY1IDE3LjQ5NTlDNC4wODM0IDE3LjAwNzMgNC4wNDk5NCAxNi41MDgzIDQuMDQ5OTQgMTYuMDAwMkM0LjA0OTk0IDE1LjQ5MTggNC4wODM0IDE0Ljk5MjggNC4xNDU2NSAxNC41MDQxTDEuNTE1MzIgMTIuMjI3QzAuODEzOTM3IDExLjYxOTcgMC42NDIxMjMgMTAuNjAwMSAxLjEwNTk3IDkuNzk2NDZMMy4xODAyOCA2LjIwMzhDMy4xODAyNiA2LjIwMzg0IDMuMTgwMzEgNi4yMDM3NSAzLjE4MDI4IDYuMjAzOEMzLjY0NDExIDUuNDAwMzIgNC42MTMwNyA1LjAzODcgNS40ODk4MyA1LjM0Mjc5TDguNzkxNTMgNi40ODcwNUM5LjU3ODI3IDUuODkyODUgMTAuNDQxNSA1LjM5Mzc0IDExLjM2NCA1LjAwNzI4TDEyLjAyNDkgMS41Njk3NlpNMTMuOTc4OCAyTDEzLjExNjcgNi40ODQxMUwxMi41ODI5IDYuNjc3NzNDMTEuNDk1NiA3LjA3MjExIDEwLjQ5NjEgNy42NTIwOCA5LjYyMjkgOC4zNzk4M0w5LjE4ODk2IDguNzQxNUw0Ljg4NTYxIDcuMjUwMDlMMi44NjQ4NSAxMC43NUw2LjI5OTE3IDEzLjcyMzFMNi4yMDE2IDE0LjI4MDhDNi4xMDM0MSAxNC44NDIxIDYuMDQ5OTQgMTUuNDE1NyA2LjA0OTk0IDE2LjAwMDJDNi4wNDk5NCAxNi41ODQzIDYuMTAzNDEgMTcuMTU3OSA2LjIwMTYgMTcuNzE5Mkw2LjI5OTE3IDE4LjI3NjlMMi44NjQ4NSAyMS4yNUw0Ljg4NTYxIDI0Ljc0OTlMOS4xODg4OCAyMy4yNTg1TDkuNjIyOCAyMy42MjAxQzEwLjQ5NiAyNC4zNDc3IDExLjQ5NTYgMjQuOTI3NyAxMi41ODMgMjUuMzIyM0wxMy4xMTY3IDI1LjUxNkwxMy45Nzg4IDMwSDE4LjAyMDNMMTguODg3IDI1LjQ5MjVMMTkuNDE0NiAyNS4yOTY1QzIwLjQ4MjcgMjQuODk5OSAyMS40NjQ0IDI0LjMyMzUgMjIuMzIzNiAyMy42MDRMMjIuNzU3OSAyMy4yNDAzTDI3LjExMzUgMjQuNzQ5OUwyOS4xMzQzIDIxLjI1TDI1LjY0MSAxOC4yMjU3TDI1LjczNTIgMTcuNjcwN0MyNS44Mjc5IDE3LjEyNDkgMjUuODc4MSAxNi41Njc2IDI1Ljg3ODEgMTYuMDAwMkMyNS44NzgxIDE1LjQzMjQgMjUuODI3OSAxNC44NzQ5IDI1LjczNTIgMTQuMzI5M0wyNS42NDA5IDEzLjc3NDNMMjkuMTM0MyAxMC43NUwyNy4xMTM1IDcuMjUwMDlMMjIuNzU3OCA4Ljc1OTc1TDIyLjMyMzUgOC4zOTU5M0MyMS40NjQ0IDcuNjc2MjkgMjAuNDgyOCA3LjEwMDE4IDE5LjQxNDYgNi43MDM0N0wxOC44ODcgNi41MDc1M0wxOC4wMjAzIDJIMTMuOTc4OFpNMjcuMDg2NyA3LjIwMzY5QzI3LjA4NjYgNy4yMDM1MiAyNy4wODY4IDcuMjAzODUgMjcuMDg2NyA3LjIwMzY5VjcuMjAzNjlaTTI3LjE2NDYgNy4yMzIzNkMyNy4xNjQ1IDcuMjMyNDEgMjcuMTY0OCA3LjIzMjMxIDI3LjE2NDYgNy4yMzIzNlY3LjIzMjM2Wk0yOS4xNjEgMjEuMjAzN0MyOS4xNjEgMjEuMjAzOCAyOS4xNjExIDIxLjIwMzUgMjkuMTYxIDIxLjIwMzdWMjEuMjAzN1pNMi44MzgwNSAyMS4yMDM2QzIuODM4IDIxLjIwMzUgMi44MzgxIDIxLjIwMzcgMi44MzgwNSAyMS4yMDM2VjIxLjIwMzZaIiBmaWxsPSIjMTAxQzNGIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjEuNzM1MSAxMy42NzgzTDE1LjA3NDYgMjAuODkzOUwxMC4zNDE4IDE2Ljc1MjZMMTEuNjU4OCAxNS4yNDc1TDE0LjkyNiAxOC4xMDYzTDIwLjI2NTUgMTIuMzIxOEwyMS43MzUxIDEzLjY3ODNaIiBmaWxsPSIjMEI2NEREIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNDM3MV8yMjQ5Ij4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=" x="256.0" y="114" width="48" height="48"/>
+<text x="280.0" y="180" font-size="18" font-weight="800" fill="#1C1E23" text-anchor="middle">Ingest</text>
+<text x="280.0" y="206" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Pipelines</text>
+<text x="280.0" y="228" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Redaction</text>
+<text x="280.0" y="250" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">NER for PII</text>
+<text x="280.0" y="272" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Provenance fields</text>
+<rect x="234.4" y="396" width="39" height="22" rx="11" fill="#E3E8F2"/>
+<text x="242.4" y="412" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶77</text>
+<rect x="279.2" y="396" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="287.2" y="412" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶154</text>
+<circle cx="342" cy="121" r="11" fill="#0B64DD"/>
+<text x="342" y="126" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+</g>
+<path d="M357 265L383 265" stroke="#0B64DD" stroke-width="3" fill="none" marker-end="url(#rbi-ah)"/>
+<rect x="385" y="100" width="350" height="330" rx="16" fill="#F5F7FA" stroke="#0B64DD" stroke-width="2.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzBfNjMxNikiPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTU1LjcyNDYgMTQuNzA3NUw1NS43Mjc2IDE0LjcwMTVDNTAuNzc0NiA4Ljc3MzUxIDQzLjMyODYgNC45OTk1MSAzNC45OTk2IDQuOTk5NTFDMjQuNDAwNiA0Ljk5OTUxIDE1LjIzMjYgMTEuMTExNSAxMC44MTM2IDE5Ljk5OTVINDYuMDA1NkM0OC41MzA2IDE5Ljk5OTUgNTAuOTg4NiAxOS4xMjk1IDUyLjkyMDYgMTcuNTAzNUM1My45MjQ2IDE2LjY1ODUgNTQuODYzNiAxNS43Mzg1IDU1LjcyNDYgMTQuNzA3NVoiIGZpbGw9IiNGRUM1MTQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik04IDMyQzggMzQuNDIyIDguMzI0IDM2Ljc2NyA4LjkyMiAzOUg0MkM0NS44NjYgMzkgNDkgMzUuODY2IDQ5IDMyQzQ5IDI4LjEzNCA0NS44NjYgMjUgNDIgMjVIOC45MjJDOC4zMjQgMjcuMjMzIDggMjkuNTc4IDggMzJaIiBmaWxsPSIjMzQzNzQxIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNTUuNzI0NiA0OS4yOTI1TDU1LjcyNzYgNDkuMjk4NUM1MC43NzQ2IDU1LjIyNjUgNDMuMzI4NiA1OS4wMDA1IDM0Ljk5OTYgNTkuMDAwNUMyNC40MDA2IDU5LjAwMDUgMTUuMjMyNiA1Mi44ODg1IDEwLjgxMzYgNDQuMDAwNUg0Ni4wMDU2QzQ4LjUzMDYgNDQuMDAwNSA1MC45ODg2IDQ0Ljg3MDUgNTIuOTIwNiA0Ni40OTY1QzUzLjkyNDYgNDcuMzQxNSA1NC44NjM2IDQ4LjI2MTUgNTUuNzI0NiA0OS4yOTI1WiIgZmlsbD0iIzAyQkNCNyIvPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzBfNjMxNiI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" x="401" y="110" width="36" height="36"/>
+<text x="445" y="136" font-size="20" font-weight="800" fill="#0B64DD" text-anchor="start">Elasticsearch</text>
+<g data-k="acl">
+<rect x="401" y="158" width="318" height="78" rx="12" fill="#FFFFFF" stroke="#E3E8F2" stroke-width="1.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yNy40NjY0IDI1LjU1MjRMMjQuMzIxMSAyMi40MDcxTDI1LjczNTQgMjAuOTkyOUwzMC4yOTQ5IDI1LjU1MjRMMjUuNzM1NCAzMC4xMTJMMjQuMzIxMSAyOC42OTc3TDI3LjQ2NjQgMjUuNTUyNFoiIGZpbGw9IiMwQjY0REQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMC43MzI0IDEzQzEwLjkwMjYgMTIuNzA1OCAxMSAxMi4zNjQzIDExIDEyQzExIDExLjYzNTcgMTAuOTAyNiAxMS4yOTQyIDEwLjczMjQgMTFIMTcuMzMwNUMxOS44MTU4IDExIDIxLjgzMDUgMTMuMDE0NyAyMS44MzA1IDE1LjVDMjEuODMwNSAxNS45NjYgMjEuNzU5NyAxNi40MTU1IDIxLjYyODIgMTYuODM4MkMyMS4yNjU0IDE2LjMzMDggMjAuNjcxMyAxNiAyMCAxNkMxOS45MjUgMTYgMTkuODUwOSAxNi4wMDQxIDE5Ljc3OCAxNi4wMTIyQzE5LjgxMjQgMTUuODQ2OSAxOS44MzA1IDE1LjY3NTUgMTkuODMwNSAxNS41QzE5LjgzMDUgMTQuMTE5MyAxOC43MTEyIDEzIDE3LjMzMDUgMTNIMTAuNzMyNFpNMTggMThDMTggMTguNzE4MyAxOC4zNzg3IDE5LjM0ODIgMTguOTQ3MyAxOS43MDA4QzE4LjQ0NTUgMTkuODk0MSAxNy45MDA0IDIwIDE3LjMzMDUgMjBIMTEuNjUyNUMxMC4yNzE4IDIwIDkuMTUyNTQgMjEuMTE5MyA5LjE1MjU0IDIyLjVDOS4xNTI1NCAyMy43NTUzIDEwLjA3NzggMjQuNzk0NiAxMS4yODM1IDI0Ljk3M0MxMS4xMDM1IDI1LjI3MzIgMTEgMjUuNjI0NSAxMSAyNkMxMSAyNi4zNTczIDExLjA5MzcgMjYuNjkyNiAxMS4yNTc4IDI2Ljk4MjlDOC45NTczOCAyNi43ODMgNy4xNTI1NCAyNC44NTIzIDcuMTUyNTQgMjIuNUM3LjE1MjU0IDIwLjAxNDcgOS4xNjcyNiAxOCAxMS42NTI1IDE4SDE3LjMzMDVDMTcuNTYzMSAxOCAxNy43ODg0IDE3Ljk2ODIgMTguMDAyIDE3LjkwODhDMTguMDAwNyAxNy45MzkgMTggMTcuOTY5NCAxOCAxOFpNMTQuNzMyNCAyN0gyNFYyNUgxNC43MzI0QzE0LjkwMjYgMjUuMjk0MiAxNSAyNS42MzU3IDE1IDI2QzE1IDI2LjM2NDMgMTQuOTAyNiAyNi43MDU4IDE0LjczMjQgMjdaTTcuMjY3NTYgMTNIN1YxMkM3IDEyLjM2NDMgNy4wOTczOSAxMi43MDU4IDcuMjY3NTYgMTNaTTcgMTJWMTFINy4yNjc1NkM3LjA5NzM5IDExLjI5NDIgNyAxMS42MzU3IDcgMTJaIiBmaWxsPSIjMTAxQzNGIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMiA0SDYuMDg1MzdWNkg0VjMwSDIzLjQ3NTZWMzJIMlY0Wk0yNSA2SDIyLjkxNDZWNEgyN1YxOC41Nzc4SDI1VjZaIiBmaWxsPSIjMTAxQzNGIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTYuNTI1NCA0LjAwMDAyTDE2LjAxMTQgMi43NzI1QzE1Ljg1MTcgMi4zOTExNCAxNS4zMTQ1IDIgMTQuNzU4MSAyQzE0LjIwMTcgMiAxMy42NjQ1IDIuMzkxMTQgMTMuNTA0OCAyLjc3MjVMMTIuOTkwOCA0LjAwMDAySDEwLjIyODdMOS42Nzg0IDYuMDAwMDFIMTkuODM4N0wxOS4yODgzIDQuMDAwMDJIMTYuNTI1NFpNMjAuODEyMyAyLjAwMDAyTDIyLjQ2MzQgOC4wMDAwMUg3LjA1MzcxTDguNzA0NzQgMi4wMDAwMkgxMS42NkMxMi4xNDc5IDAuODM0ODE5IDEzLjQ0MDIgMCAxNC43NTgxIDBDMTYuMDc2MSAwIDE3LjM2ODMgMC44MzQ4MTkgMTcuODU2MiAyLjAwMDAySDIwLjgxMjNaIiBmaWxsPSIjMEI2NEREIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNOSAxMUM4LjQ0NzcyIDExIDggMTEuNDQ3NyA4IDEyQzggMTIuNTUyMyA4LjQ0NzcyIDEzIDkgMTNDOS41NTIyOCAxMyAxMCAxMi41NTIzIDEwIDEyQzEwIDExLjQ0NzcgOS41NTIyOCAxMSA5IDExWk02IDEyQzYgMTAuMzQzMSA3LjM0MzE1IDkgOSA5QzEwLjY1NjkgOSAxMiAxMC4zNDMxIDEyIDEyQzEyIDEzLjY1NjkgMTAuNjU2OSAxNSA5IDE1QzcuMzQzMTUgMTUgNiAxMy42NTY5IDYgMTJaIiBmaWxsPSIjMEI2NEREIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjAgMTdDMTkuNDQ3NyAxNyAxOSAxNy40NDc3IDE5IDE4QzE5IDE4LjU1MjMgMTkuNDQ3NyAxOSAyMCAxOUMyMC41NTIzIDE5IDIxIDE4LjU1MjMgMjEgMThDMjEgMTcuNDQ3NyAyMC41NTIzIDE3IDIwIDE3Wk0xNyAxOEMxNyAxNi4zNDMxIDE4LjM0MzEgMTUgMjAgMTVDMjEuNjU2OSAxNSAyMyAxNi4zNDMxIDIzIDE4QzIzIDE5LjY1NjkgMjEuNjU2OSAyMSAyMCAyMUMxOC4zNDMxIDIxIDE3IDE5LjY1NjkgMTcgMThaIiBmaWxsPSIjMEI2NEREIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTMgMjVDMTIuNDQ3NyAyNSAxMiAyNS40NDc3IDEyIDI2QzEyIDI2LjU1MjMgMTIuNDQ3NyAyNyAxMyAyN0MxMy41NTIzIDI3IDE0IDI2LjU1MjMgMTQgMjZDMTQgMjUuNDQ3NyAxMy41NTIzIDI1IDEzIDI1Wk0xMCAyNkMxMCAyNC4zNDMxIDExLjM0MzEgMjMgMTMgMjNDMTQuNjU2OSAyMyAxNiAyNC4zNDMxIDE2IDI2QzE2IDI3LjY1NjkgMTQuNjU2OSAyOSAxMyAyOUMxMS4zNDMxIDI5IDEwIDI3LjY1NjkgMTAgMjZaIiBmaWxsPSIjMEI2NEREIi8+Cjwvc3ZnPgo=" x="411" y="172" width="40" height="40"/>
+<text x="463" y="186" font-size="16.5" font-weight="700" fill="#1C1E23" text-anchor="start">Access control</text>
+<text x="463" y="206" font-size="14" font-weight="400" fill="#69707D" text-anchor="start">RBAC · document and field security</text>
+<rect x="463" y="210" width="39" height="22" rx="11" fill="#E3E8F2"/>
+<text x="471" y="226" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶31</text>
+<rect x="507.8" y="210" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="515.8" y="226" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶139</text>
+<rect x="560.2" y="210" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="568.2" y="226" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶157</text>
+<circle cx="706" cy="173" r="11" fill="#0B64DD"/>
+<text x="706" y="178" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<circle cx="680" cy="173" r="11" fill="#0B64DD"/>
+<text x="680" y="178" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+</g>
+<g data-k="ret">
+<rect x="401" y="246" width="318" height="78" rx="12" fill="#FFFFFF" stroke="#E3E8F2" stroke-width="1.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zMC42NzQzIDEwLjYyMzRMMTQuMTU0OCAxNC45MTA5TDEzLjY1MjMgMTIuOTc1MUwzMC4xNzE5IDguNjg3NUwzMC42NzQzIDEwLjYyMzRaIiBmaWxsPSIjMEI2NEREIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjYuODc1IDEzLjcwMjFMMjkuMDUzNCAxMC4wMDkyTDI1LjI0OTQgNy43NjUzMUwyNi4yNjU1IDYuMDQyNjhMMzEuNzkyMiA5LjMwMjdMMjguNTk3NyAxNC43MTgzTDI2Ljg3NSAxMy43MDIxWiIgZmlsbD0iIzBCNjRERCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIuNzYyNTIgMS4yOTU0NEwxNC42MTI3IDEzLjIzODlMMTMuMTkzIDE0LjY0NzZMMS4zNDI3NyAyLjcwNDFMMi43NjI1MiAxLjI5NTQ0WiIgZmlsbD0iIzBCNjRERCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTcuMzI4OTcgMy4wNTU1OEwzLjA0MTYyIDMuMDE1NTJMMy4wMDAzNSA3LjQzMTgyTDEuMDAwNDQgNy40MTMxM0wxLjA2MDM5IDAuOTk2OTE5TDcuMzQ3NjYgMS4wNTU2Nkw3LjMyODk3IDMuMDU1NThaIiBmaWxsPSIjMEI2NEREIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNOC4zOTIxNSAyOS43MjczTDEyLjk0MTQgMTMuNjcxTDE0Ljg2NTcgMTQuMjE2MkwxMC4zMTY0IDMwLjI3MjVMOC4zOTIxNSAyOS43MjczWiIgZmlsbD0iIzBCNjRERCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTcuNjIzMTUgMjQuOTA0NEw5LjczMjE0IDI4LjYzNzRMMTMuNTc3NCAyNi40NjVMMTQuNTYxMiAyOC4yMDYzTDguOTc0NTkgMzEuMzYyNUw1Ljg4MTg0IDI1Ljg4ODJMNy42MjMxNSAyNC45MDQ0WiIgZmlsbD0iIzBCNjRERCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTE0IDExQzE1LjY1NjkgMTEgMTcgMTIuMzQzMSAxNyAxNEMxNyAxNS42NTY5IDE1LjY1NjkgMTcgMTQgMTdDMTIuMzQzMSAxNyAxMSAxNS42NTY5IDExIDE0QzExIDEyLjM0MzEgMTIuMzQzMSAxMSAxNCAxMVpNMTQgOUMxNi43NjE0IDkgMTkgMTEuMjM4NiAxOSAxNEMxOSAxNi43NjE0IDE2Ljc2MTQgMTkgMTQgMTlDMTEuMjM4NiAxOSA5IDE2Ljc2MTQgOSAxNEM5IDExLjIzODYgMTEuMjM4NiA5IDE0IDlaIiBmaWxsPSIjMEI2NEREIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMzAuNjc0MyAxMC42MjM0TDI1LjAwODUgMTIuMDkzOUwyNC41MDYxIDEwLjE1OEwzMC4xNzE5IDguNjg3NUwzMC42NzQzIDEwLjYyMzRaIiBmaWxsPSIjMTAxQzNGIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjYuODc2IDEzLjcwMjFMMjkuMDU0NCAxMC4wMDkyTDI1LjI1MDQgNy43NjUzMUwyNi4yNjY1IDYuMDQyNjhMMzEuNzkzMSA5LjMwMjdMMjguNTk4NiAxNC43MTgzTDI2Ljg3NiAxMy43MDIxWiIgZmlsbD0iIzEwMUMzRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIuNzYyNTIgMS4yOTU0NEw2LjgwMDQyIDUuMzY1MTNMNS4zODA2NyA2Ljc3Mzc4TDEuMzQyNzcgMi43MDQxTDIuNzYyNTIgMS4yOTU0NFoiIGZpbGw9IiMxMDFDM0YiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik03LjMyODk3IDMuMDU1NThMMy4wNDE2MiAzLjAxNTUyTDMuMDAwMzUgNy40MzE4MkwxLjAwMDQ0IDcuNDEzMTNMMS4wNjAzOSAwLjk5NjkxOUw3LjM0NzY2IDEuMDU1NjZMNy4zMjg5NyAzLjA1NTU4WiIgZmlsbD0iIzEwMUMzRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTguMzkyMTUgMjkuNzI3M0w5Ljk2NTgzIDI0LjE3MzFMMTEuODkwMSAyNC43MTgzTDEwLjMxNjQgMzAuMjcyNUw4LjM5MjE1IDI5LjcyNzNaIiBmaWxsPSIjMTAxQzNGIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNy42MjMxNSAyNC45MDQ0TDkuNzMyMTQgMjguNjM3NEwxMy41Nzc0IDI2LjQ2NUwxNC41NjEyIDI4LjIwNjNMOC45NzQ1OSAzMS4zNjI1TDUuODgxODQgMjUuODg4Mkw3LjYyMzE1IDI0LjkwNDRaIiBmaWxsPSIjMTAxQzNGIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTQgNEM4LjQ3NzE1IDQgNCA4LjQ3NzE1IDQgMTRDNCAxOS41MjI4IDguNDc3MTUgMjQgMTQgMjRDMTkuNTIyOCAyNCAyNCAxOS41MjI4IDI0IDE0QzI0IDguNDc3MTUgMTkuNTIyOCA0IDE0IDRaTTIgMTRDMiA3LjM3MjU4IDcuMzcyNTggMiAxNCAyQzIwLjYyNzQgMiAyNiA3LjM3MjU4IDI2IDE0QzI2IDIwLjYyNzQgMjAuNjI3NCAyNiAxNCAyNkM3LjM3MjU4IDI2IDIgMjAuNjI3NCAyIDE0WiIgZmlsbD0iIzEwMUMzRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTI5LjI5MyAzMC43MDcyTDIxLjI5MyAyMi43MDcyTDIyLjcwNzIgMjEuMjkzTDMwLjcwNzIgMjkuMjkzTDI5LjI5MyAzMC43MDcyWiIgZmlsbD0iIzEwMUMzRiIvPgo8L3N2Zz4K" x="411" y="260" width="40" height="40"/>
+<text x="463" y="274" font-size="16.5" font-weight="700" fill="#1C1E23" text-anchor="start">Grounded retrieval</text>
+<text x="463" y="294" font-size="14" font-weight="400" fill="#69707D" text-anchor="start">Hybrid search · semantic · rerank</text>
+<rect x="463" y="298" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="471" y="314" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶133</text>
+<rect x="515.4" y="298" width="77" height="22" rx="11" fill="#E3E8F2"/>
+<text x="523.4" y="314" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶143–144</text>
+<circle cx="706" cy="261" r="11" fill="#0B64DD"/>
+<text x="706" y="266" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<circle cx="680" cy="261" r="11" fill="#0B64DD"/>
+<text x="680" y="266" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+</g>
+<g data-k="rec">
+<rect x="401" y="334" width="318" height="78" rx="12" fill="#FFFFFF" stroke="#E3E8F2" stroke-width="1.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIzIDdWMUgyMVY5SDI5VjdIMjNaIiBmaWxsPSIjMEI2NEREIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNOCAyN0gzMFY4LjAzNTA3TDIyLjAyNzUgMEg4VjI3Wk0yOCA4Ljg1ODkyVjI1SDEwVjJIMjEuMTk0NUwyOCA4Ljg1ODkyWiIgZmlsbD0iIzEwMUMzRiIvPgo8cGF0aCBkPSJNNSAzMFY1SDNWMzJIMjdWMzBINVoiIGZpbGw9IiMxMDFDM0YiLz4KPHBhdGggZD0iTTEzIDIySDI1VjIwSDEzVjIyWiIgZmlsbD0iIzBCNjRERCIvPgo8cGF0aCBkPSJNMTMgMTdIMjVWMTVIMTNWMTdaIiBmaWxsPSIjMEI2NEREIi8+Cjwvc3ZnPgo=" x="411" y="348" width="40" height="40"/>
+<text x="463" y="362" font-size="16.5" font-weight="700" fill="#1C1E23" text-anchor="start">Index of record</text>
+<text x="463" y="382" font-size="14" font-weight="400" fill="#69707D" text-anchor="start">Inventory · changes · retention</text>
+<rect x="463" y="386" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="471" y="402" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶104</text>
+<rect x="515.4" y="386" width="77" height="22" rx="11" fill="#E3E8F2"/>
+<text x="523.4" y="402" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶106–109</text>
+<circle cx="706" cy="349" r="11" fill="#0B64DD"/>
+<text x="706" y="354" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">9</text>
+<circle cx="680" cy="349" r="11" fill="#0B64DD"/>
+<text x="680" y="354" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">7</text>
+<circle cx="654" cy="349" r="11" fill="#0B64DD"/>
+<text x="654" y="354" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+</g>
+<path d="M737 180L763 180" stroke="#0B64DD" stroke-width="3" fill="none" marker-end="url(#rbi-ah)"/>
+<g data-k="agent">
+<rect x="765" y="100" width="200" height="160" rx="14" fill="#FFFFFF" stroke="#0B64DD" stroke-width="2"/>
+<text x="865.0" y="152" font-size="18" font-weight="800" fill="#1C1E23" text-anchor="middle">Agent and app</text>
+<text x="865.0" y="178" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Scoped tools · MCP</text>
+<text x="865.0" y="200" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Any model, Inference API</text>
+<rect x="800.4" y="226" width="77" height="22" rx="11" fill="#E3E8F2"/>
+<text x="808.4" y="242" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶122–124</text>
+<rect x="883.1999999999999" y="226" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="891.1999999999999" y="242" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶139</text>
+<circle cx="950" cy="119" r="11" fill="#0B64DD"/>
+<text x="950" y="124" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<circle cx="924" cy="119" r="11" fill="#0B64DD"/>
+<text x="924" y="124" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+</g>
+<path d="M865 262L865 278" stroke="#48EFCF" stroke-width="3" fill="none" marker-end="url(#rbi-ah)"/>
+<g data-k="wf">
+<rect x="765" y="280" width="200" height="150" rx="14" fill="#48EFCF" stroke="#48EFCF" stroke-width="1.5"/>
+<text x="865.0" y="332" font-size="18" font-weight="800" fill="#1C1E23" text-anchor="middle">Workflows</text>
+<text x="865.0" y="358" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Human approval step</text>
+<text x="865.0" y="380" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">waitForApproval · Input</text>
+<rect x="781.8" y="396" width="62" height="22" rx="11" fill="#E3E8F2"/>
+<text x="789.8" y="412" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶40–43</text>
+<rect x="849.4" y="396" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="857.4" y="412" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶140</text>
+<rect x="901.8" y="396" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="909.8" y="412" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶152</text>
+<circle cx="950" cy="299" r="11" fill="#0B64DD"/>
+<text x="950" y="304" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">7</text>
+<circle cx="924" cy="299" r="11" fill="#0B64DD"/>
+<text x="924" y="304" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<circle cx="898" cy="299" r="11" fill="#0B64DD"/>
+<text x="898" y="304" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<circle cx="872" cy="299" r="11" fill="#0B64DD"/>
+<text x="872" y="304" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+</g>
+<g data-k="people">
+<rect x="995" y="100" width="175" height="330" rx="14" fill="#FFFFFF" stroke="#E3E8F2" stroke-width="1.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE2LjAwMDEgMTQuODI2MkMyMC4zNTg3IDE0LjgyNjIgMjMuOTA3OCAxOC4yOTI0IDI0LjA0MDIgMjIuNjE4NkwyNC4wNDQxIDIyLjg2OTJWMjQuMDAwMkgyMi4wNDQxVjIyLjg2OTJDMjIuMDQ0MSAxOS41MzE3IDE5LjMzOCAxNi44MjYyIDE2LjAwMDEgMTYuODI2MkMxMi43MzggMTYuODI2MiAxMC4wNzk0IDE5LjQxMDEgOS45NjAyMiAyMi42NDI2TDkuOTU2MDUgMjIuODY5MlYyNC4wMDAySDcuOTU2MDVWMjIuODY5MkM3Ljk1NjA1IDE4LjQyNyAxMS41NTc2IDE0LjgyNjIgMTYuMDAwMSAxNC44MjYyWiIgZmlsbD0iIzBCNjRERCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTExLjA4NjkgMTEuOTEzQzExLjA4NjkgOS4xOTk3MiAxMy4yODY2IDcgMTUuOTk5OSA3QzE4LjcxMzIgNyAyMC45MTI5IDkuMTk5NzIgMjAuOTEyOSAxMS45MTNDMjAuOTEyOSAxNC42MjYzIDE4LjcxMzIgMTYuODI2IDE1Ljk5OTkgMTYuODI2QzEzLjI4NjYgMTYuODI2IDExLjA4NjkgMTQuNjI2MyAxMS4wODY5IDExLjkxM1pNMTguOTEyOSAxMS45MTNDMTguOTEyOSAxMC4zMDQzIDE3LjYwODYgOSAxNS45OTk5IDlDMTQuMzkxMiA5IDEzLjA4NjkgMTAuMzA0MyAxMy4wODY5IDExLjkxM0MxMy4wODY5IDEzLjUyMTcgMTQuMzkxMiAxNC44MjYgMTUuOTk5OSAxNC44MjZDMTcuNjA4NiAxNC44MjYgMTguOTEyOSAxMy41MjE3IDE4LjkxMjkgMTEuOTEzWiIgZmlsbD0iIzBCNjRERCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTEgMTZDMSA3LjcxNTczIDcuNzE1NzMgMSAxNiAxQzI0LjI4NDMgMSAzMSA3LjcxNTczIDMxIDE2QzMxIDI0LjI4NDMgMjQuMjg0MyAzMSAxNiAzMUM3LjcxNTczIDMxIDEgMjQuMjg0MyAxIDE2Wk0yOSAxNkMyOSA4LjgyMDMgMjMuMTc5NyAzIDE2IDNDOC44MjAzIDMgMyA4LjgyMDMgMyAxNkMzIDIzLjE3OTcgOC44MjAzIDI5IDE2IDI5QzIzLjE3OTcgMjkgMjkgMjMuMTc5NyAyOSAxNloiIGZpbGw9IiMxMDFDM0YiLz4KPC9zdmc+Cg==" x="1058.5" y="114" width="48" height="48"/>
+<text x="1082.5" y="180" font-size="18" font-weight="800" fill="#1C1E23" text-anchor="middle">People</text>
+<text x="1082.5" y="206" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Customers</text>
+<text x="1082.5" y="228" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Officers · reviewers</text>
+<text x="1082.5" y="250" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">AI notice</text>
+<text x="1082.5" y="272" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Human channel</text>
+<text x="1082.5" y="294" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="middle">Approve or override</text>
+<rect x="1044.1" y="396" width="77" height="22" rx="11" fill="#E3E8F2"/>
+<text x="1052.1" y="412" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶149–153</text>
+</g>
+<path d="M967 180L993 180" stroke="#0B64DD" stroke-width="3" fill="none" marker-end="url(#rbi-ah)"/>
+<path d="M967 355L993 355" stroke="#0B64DD" stroke-width="3" fill="none" marker-end="url(#rbi-ah)" marker-start="url(#rbi-ahs)"/>
+<text x="30" y="466" font-size="15" font-weight="700" fill="#69707D" text-anchor="start">Across every layer</text>
+<g data-k="obs">
+<rect x="30" y="478" width="360" height="168" rx="14" fill="#FFFFFF" stroke="#FF957D" stroke-width="2.5"/>
+<rect x="30" y="478" width="360" height="8" rx="4" fill="#FF957D"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzBfNjM3MikiPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIyIDU5SDE3LjA5MDZDMTAuOTY2IDU5IDYgNTQuMDIwMSA2IDQ3Ljg3ODVWMzJIMjJWNTlaIiBmaWxsPSIjRjA0RTk4Ii8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjIgNTlIMzhWMTlIMjJWNTlaIiBmaWxsPSIjMzQzNzQxIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNTkgNTlINDNWNkw0Ni41MDgxIDYuMDQwNTJDNTMuNDI4MiA2LjExODY4IDU5IDEyLjE4IDU5IDE5LjYyNzdWNDIuOTYxMVY1OVoiIGZpbGw9IiMwQjY0REQiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8wXzYzNzIiPgo8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==" x="48" y="500" width="40" height="40"/>
+<text x="98" y="528" font-size="20" font-weight="800" fill="#1C1E23" text-anchor="start">Observe</text>
+<text x="48" y="564" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="start">LLM observability · traces</text>
+<text x="48" y="586" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="start">Anomaly detection · alerts · SLOs</text>
+<rect x="48" y="612" width="62" height="22" rx="11" fill="#E3E8F2"/>
+<text x="56" y="628" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶94–97</text>
+<rect x="115.6" y="612" width="77" height="22" rx="11" fill="#E3E8F2"/>
+<text x="123.6" y="628" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶166–167</text>
+<circle cx="361" cy="505" r="11" fill="#0B64DD"/>
+<text x="361" y="510" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">6</text>
+</g>
+<g data-k="sec">
+<rect x="420" y="478" width="360" height="168" rx="14" fill="#FFFFFF" stroke="#F04E98" stroke-width="2.5"/>
+<rect x="420" y="478" width="360" height="8" rx="4" fill="#F04E98"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzBfNjM2MCkiPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIwIDE3VjRINTZWMzRDNTYgNDEuMDExMiA0My43NDY3IDQ1LjYwNDQgMzkgNDdWMTdIMjBaIiBmaWxsPSIjRkE3NDRFIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNOSAzOS4zOTg0VjIySDM0VjYwQzM0IDYwIDkgNDkuNTg0NyA5IDM5LjM5ODRaIiBmaWxsPSIjMDJCQ0I3Ii8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTkgMjJIMzRWNDdDMjguNDA2IDQ0Ljk2MjYgMTkgNDAuMjkyIDE5IDM0LjQyMjRWMjJaIiBmaWxsPSIjMzQzNzQxIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMF82MzYwIj4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=" x="438" y="500" width="40" height="40"/>
+<text x="488" y="528" font-size="20" font-weight="800" fill="#1C1E23" text-anchor="start">Secure</text>
+<text x="438" y="564" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="start">Audit logs · agent and tool changes</text>
+<text x="438" y="586" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="start">AI detection rules · cases</text>
+<rect x="438" y="612" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="446" y="628" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶142</text>
+<rect x="490.4" y="612" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="498.4" y="628" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶158</text>
+<rect x="542.8" y="612" width="77" height="22" rx="11" fill="#E3E8F2"/>
+<text x="550.8" y="628" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶168–170</text>
+<circle cx="751" cy="505" r="11" fill="#0B64DD"/>
+<text x="751" y="510" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">8</text>
+<circle cx="725" cy="505" r="11" fill="#0B64DD"/>
+<text x="725" y="510" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">7</text>
+</g>
+<g data-k="res">
+<rect x="810" y="478" width="360" height="168" rx="14" fill="#FFFFFF" stroke="#0B64DD" stroke-width="2.5"/>
+<rect x="810" y="478" width="360" height="8" rx="4" fill="#0B64DD"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzQzNzFfMjIxNykiPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTEzLjU5MzEgMTkuODIwMkw3LjkzMjc3IDI1LjQ4MDZMNi41MTg1NSAyNC4wNjYzTDEyLjE3ODkgMTguNDA2TDEzLjU5MzEgMTkuODIwMloiIGZpbGw9IiMwQjY0REQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xOS44MjA1IDE4LjQwNkwyNS40ODA4IDI0LjA2NjNMMjQuMDY2NiAyNS40ODA2TDE4LjQwNjIgMTkuODIwMkwxOS44MjA1IDE4LjQwNloiIGZpbGw9IiMwQjY0REQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik03LjkzMjc3IDYuNTE5MjlMMTMuNTkzMSAxMi4xNzk2TDEyLjE3ODkgMTMuNTkzOEw2LjUxODU1IDcuOTMzNUw3LjkzMjc3IDYuNTE5MjlaIiBmaWxsPSIjMEI2NEREIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjUuNDgwOCA3LjkzMzVMMTkuODIwNSAxMy41OTM4TDE4LjQwNjIgMTIuMTc5NkwyNC4wNjY2IDYuNTE5MjlMMjUuNDgwOCA3LjkzMzVaIiBmaWxsPSIjMEI2NEREIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNSA3VjI0SDNWN0g1WiIgZmlsbD0iIzBCNjRERCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTI5IDYuMjkwMjhWMjRIMjdWNi4yOTAyOEgyOVoiIGZpbGw9IiMwQjY0REQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yNCA1SDZWM0gyNFY1WiIgZmlsbD0iIzBCNjRERCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTI0Ljc3MzYgMjkuMTY5N0g3LjIyNjU2VjI3LjE2OTdIMjQuNzczNlYyOS4xNjk3WiIgZmlsbD0iIzBCNjRERCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTAgMEg4VjhIMFYwWk0yIDJWNkg2VjJIMloiIGZpbGw9IiMxMDFDM0YiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yNCAwSDMyVjhIMjRWMFpNMjYgMlY2SDMwVjJIMjZaIiBmaWxsPSIjMTAxQzNGIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTIgMTJIMjBWMjBIMTJWMTJaTTE0IDE0VjE4SDE4VjE0SDE0WiIgZmlsbD0iIzEwMUMzRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTAgMjRIOFYzMkgwVjI0Wk0yIDI2VjMwSDZWMjZIMloiIGZpbGw9IiMxMDFDM0YiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yNCAyNEgzMlYzMkgyNFYyNFpNMjYgMjZWMzBIMzBWMjZIMjZaIiBmaWxsPSIjMTAxQzNGIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNDM3MV8yMjE3Ij4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=" x="828" y="500" width="40" height="40"/>
+<text x="878" y="528" font-size="20" font-weight="800" fill="#1C1E23" text-anchor="start">Resilience · retention</text>
+<text x="828" y="564" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="start">Replicas · CCR · snapshots · ILM</text>
+<text x="828" y="586" font-size="15" font-weight="400" fill="#1C1E23" text-anchor="start">Lexical fallback · key revocation</text>
+<rect x="828" y="612" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="836" y="628" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶104</text>
+<rect x="880.4" y="612" width="77" height="22" rx="11" fill="#E3E8F2"/>
+<text x="888.4" y="628" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶162–164</text>
+<circle cx="1141" cy="505" r="11" fill="#0B64DD"/>
+<text x="1141" y="510" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">9</text>
+<circle cx="1115" cy="505" r="11" fill="#0B64DD"/>
+<text x="1115" y="510" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">8</text>
+</g>
+<g data-k="deploy">
+<rect x="30" y="668" width="1140" height="64" rx="14" fill="#F5F7FA" stroke="#E3E8F2" stroke-width="1.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzBfNjI3OSkiPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTQ1LjUxNzYgNDAuODc3OUM0NC4wMDk2IDQwLjIzODkgNDIuMjcxNiA0MC4zNjU5IDQwLjg5MjYgNDEuMjQ3OUMzOS4xOTA2IDQyLjMzNTkgMzcuMTY5NiA0Mi45Njg5IDM0Ljk5OTYgNDIuOTY4OUMzMi44Mjk2IDQyLjk2ODkgMzAuODA5NiA0Mi4zMzU5IDI5LjEwNzYgNDEuMjQ3OUMyNy43Mjg2IDQwLjM2NTkgMjUuOTkwNiA0MC4yMzg5IDI0LjQ4MjYgNDAuODc3OUMyMC4zMzE2IDQyLjYzNjkgMTYuNzExNiA0NS40MDU5IDEzLjkyOTYgNDguODc0OUMxOC44Nzg2IDU1LjA0NDkgMjYuNDc1NiA1OC45OTk5IDM0Ljk5OTYgNTguOTk5OUM0My41MjQ2IDU4Ljk5OTkgNTEuMTIxNiA1NS4wNDQ5IDU2LjA3MDYgNDguODc0OUM1My4yODg2IDQ1LjQwNTkgNDkuNjY3NiA0Mi42MzY5IDQ1LjUxNzYgNDAuODc3OVoiIGZpbGw9IiMxQkE5RjUiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00NS41MTc2IDQwLjg3NzlDNDQuMDA5NiA0MC4yMzg5IDQyLjI3MTYgNDAuMzY1OSA0MC44OTI2IDQxLjI0NzlDMzkuMTkwNiA0Mi4zMzU5IDM3LjE2OTYgNDIuOTY4OSAzNC45OTk2IDQyLjk2ODlDMzIuODI5NiA0Mi45Njg5IDMwLjgwOTYgNDIuMzM1OSAyOS4xMDc2IDQxLjI0NzlDMjcuNzI4NiA0MC4zNjU5IDI1Ljk5MDYgNDAuMjM4OSAyNC40ODI2IDQwLjg3NzlDMjAuMzMxNiA0Mi42MzY5IDE2LjcxMTYgNDUuNDA1OSAxMy45Mjk2IDQ4Ljg3NDlDMTguODc4NiA1NS4wNDQ5IDI2LjQ3NTYgNTguOTk5OSAzNC45OTk2IDU4Ljk5OTlDNDMuNTI0NiA1OC45OTk5IDUxLjEyMTYgNTUuMDQ0OSA1Ni4wNzA2IDQ4Ljg3NDlDNTMuMjg4NiA0NS40MDU5IDQ5LjY2NzYgNDIuNjM2OSA0NS41MTc2IDQwLjg3NzlaIiBmaWxsPSIjMDJCQ0I3Ii8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMzUgNUMyNi40NzYgNSAxOC44NzkgOC45NTUgMTMuOTMgMTUuMTI1QzE2LjcxMiAxOC41OTQgMjAuMzMyIDIxLjM2MyAyNC40ODIgMjMuMTIyQzI1Ljk5IDIzLjc2MSAyNy43MjkgMjMuNjM0IDI5LjEwNyAyMi43NTJDMzAuODEgMjEuNjY0IDMyLjgzIDIxLjAzMSAzNSAyMS4wMzFDMzcuMTcgMjEuMDMxIDM5LjE5IDIxLjY2NCA0MC44OTMgMjIuNzUyQzQyLjI3MSAyMy42MzQgNDQuMDEgMjMuNzYxIDQ1LjUxOCAyMy4xMjJDNDkuNjY4IDIxLjM2MyA1My4yODggMTguNTk0IDU2LjA3IDE1LjEyNUM1MS4xMjEgOC45NTUgNDMuNTI0IDUgMzUgNVoiIGZpbGw9IiMwQjY0REQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yNC40ODI0IDIzLjEyMjFDMjAuMzMyNCAyMS4zNjMxIDE2LjcxMTQgMTguNTk0MSAxMy45Mjk0IDE1LjEyNTFDMTMuOTI5NCAxNS4xMjQxIDEzLjkzMDQgMTUuMTI0MSAxMy45MzA0IDE1LjEyMzFDMTAuMjIwNCAxOS43NDUxIDguMDAwNDMgMjUuNjEyMSA4LjAwMDQzIDMyLjAwMDFDOC4wMDA0MyAzNi41MTkxIDkuMTE2NDMgNDAuNzc2MSAxMS4wNzk0IDQ0LjUxODFDMTQuMjM4NCA0MC45NjMxIDE4LjE2NDQgMzguMTI1MSAyMi41MzE0IDM2LjI3NDFDMjMuMjIyNCAzNS45ODIxIDIzLjkzNjQgMzUuNzc3MSAyNC42NjU0IDM1LjY0NTFDMjQuMjYxNCAzNC41MDMxIDI0LjAzMTQgMzMuMjgwMSAyNC4wMzE0IDMyLjAwMDFDMjQuMDMxNCAyNy45NDIxIDI2LjI0MDQgMjQuNDA4MSAyOS41MTU0IDIyLjUxMTFDMjkuMzc4NCAyMi41OTAxIDI5LjI0MDQgMjIuNjY3MSAyOS4xMDc0IDIyLjc1MjFDMjcuNzI4NCAyMy42MzQxIDI1Ljk5MDQgMjMuNzYxMSAyNC40ODI0IDIzLjEyMjFaIiBmaWxsPSIjMzQzNzQxIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMF82Mjc5Ij4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=" x="46" y="680" width="40" height="40"/>
+<text x="98" y="706" font-size="18" font-weight="800" fill="#1C1E23" text-anchor="start">Deploy where your data must live</text>
+<text x="98" y="726" font-size="14" font-weight="400" fill="#69707D" text-anchor="start">Elastic Cloud (Mumbai regions) · self-managed · Kubernetes</text>
+<rect x="960" y="690" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="968" y="706" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶111</text>
+<rect x="1012.4" y="690" width="46" height="22" rx="11" fill="#E3E8F2"/>
+<text x="1020.4" y="706" font-size="13" font-weight="700" fill="#0B64DD" text-anchor="start">¶119</text>
+</g>
+</g></svg>

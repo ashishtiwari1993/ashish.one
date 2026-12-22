@@ -11,13 +11,76 @@
     </image>
     <generator>Hugo -- 0.136.4</generator>
     <language>en-us</language>
-    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 14:23:18 +0530</lastBuildDate>
     <atom:link href="https://ashish.one/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Agentic-Ai</title>
+      <title>Agentic AI</title>
       <link>https://ashish.one/tags/agentic-ai/</link>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 +0530</pubDate>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 +0530</pubDate>
       <guid>https://ashish.one/tags/agentic-ai/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>AI Governance</title>
+      <link>https://ashish.one/tags/ai-governance/</link>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/ai-governance/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Banking</title>
+      <link>https://ashish.one/tags/banking/</link>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/banking/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>BFSI</title>
+      <link>https://ashish.one/tags/bfsi/</link>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/bfsi/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Compliance</title>
+      <link>https://ashish.one/tags/compliance/</link>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/compliance/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Elastic</title>
+      <link>https://ashish.one/tags/elastic/</link>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/elastic/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Elasticsearch</title>
+      <link>https://ashish.one/tags/elasticsearch/</link>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/elasticsearch/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>GenAI</title>
+      <link>https://ashish.one/tags/genai/</link>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/genai/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>RBI</title>
+      <link>https://ashish.one/tags/rbi/</link>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/rbi/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Responsible AI</title>
+      <link>https://ashish.one/tags/responsible-ai/</link>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 +0530</pubDate>
+      <guid>https://ashish.one/tags/responsible-ai/</guid>
       <description></description>
     </item>
     <item>
@@ -42,20 +105,6 @@
       <description></description>
     </item>
     <item>
-      <title>Elasticsearch</title>
-      <link>https://ashish.one/tags/elasticsearch/</link>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 +0530</pubDate>
-      <guid>https://ashish.one/tags/elasticsearch/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Genai</title>
-      <link>https://ashish.one/tags/genai/</link>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 +0530</pubDate>
-      <guid>https://ashish.one/tags/genai/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Agent-Memory</title>
       <link>https://ashish.one/tags/agent-memory/</link>
       <pubDate>Sat, 05 Sep 2026 12:00:00 +0530</pubDate>
@@ -74,13 +123,6 @@
       <link>https://ashish.one/tags/docker/</link>
       <pubDate>Thu, 08 Jan 2026 21:21:21 +0530</pubDate>
       <guid>https://ashish.one/tags/docker/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Elastic</title>
-      <link>https://ashish.one/tags/elastic/</link>
-      <pubDate>Thu, 08 Jan 2026 21:21:21 +0530</pubDate>
-      <guid>https://ashish.one/tags/elastic/</guid>
       <description></description>
     </item>
     <item>
