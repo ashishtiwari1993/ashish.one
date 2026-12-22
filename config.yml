@@ -1,6 +1,6 @@
 baseurl: 'https://ashish.one/'
 languageCode: en-us
-title: "Ashish Tiwari | Search & GenAI Engineer"
+title: "Ashish Tiwari | Search AI Specialist"
 theme: paperMod
 publishDir: docs
 googleAnalytics: G-D2G6QZGNG1
@@ -32,7 +32,7 @@ params:
     - post
   description: "Ashish Tiwari — Search AI Specialist at Elastic, working on search, GenAI, vector search, RAG, AI agents, and Elasticsearch. Blogs, talks, and technical gists."
   author: Ashish Tiwari
-  title: "Ashish Tiwari | Search & GenAI Engineer"
+  title: "Ashish Tiwari | Search AI Specialist"
   keywords:
     - Elasticsearch
     - vector search
