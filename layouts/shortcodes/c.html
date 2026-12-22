@@ -1,0 +1,2 @@
+{{- $p := printf "%v" (.Get 0) -}}
+<a class="cite" href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noopener" title="RBI RAAI Guidance, 10 Dec 2026: {{ $p }}">{{ if findRE `^[0-9]` $p }}¶{{ end }}{{ $p }}</a>

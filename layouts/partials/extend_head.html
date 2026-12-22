@@ -1,0 +1,7 @@
+{{- if .Params.interactive }}
+<link rel="stylesheet" href="/css/raai.css?v=1">
+<script defer src="/js/raai/raai.js?v=1"></script>
+{{- end }}
+{{- with .Params.faq }}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ range $i, $f := . }}{{ if $i }},{{ end }}{"@type":"Question","name":{{ $f.q | jsonify | safeJS }},"acceptedAnswer":{"@type":"Answer","text":{{ $f.a | jsonify | safeJS }}}}{{ end }}]}</script>
+{{- end }}

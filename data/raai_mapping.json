@@ -1,0 +1,371 @@
+[
+ {
+  "guidance": "II, V, VII, VIII",
+  "paras": "40–43, 140, 152",
+  "ask": "Human review and approval of AI-initiated actions; reviewers with authority",
+  "elastic": "Elastic Workflows human-in-the-loop: waitForApproval pauses a run for approve / reject, waitForInput collects a structured decision. Expose the workflow as an Agent Builder tool so the agent can request an action that only runs after approval; decision and approver are recorded in execution history.",
+  "yours": "Decide which actions need approval, who may approve, and the time limit.",
+  "docs": [
+   {
+    "t": "Human-in-the-loop workflows",
+    "u": "https://www.elastic.co/docs/explore-analyze/workflows/authoring-techniques/human-in-the-loop"
+   },
+   {
+    "t": "waitForApproval",
+    "u": "https://www.elastic.co/docs/explore-analyze/workflows/steps/wait-for-approval"
+   },
+   {
+    "t": "Agents and workflows",
+    "u": "https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/agents-and-workflows"
+   }
+  ]
+ },
+ {
+  "guidance": "VII, VIII",
+  "paras": "133, 135, 149",
+  "ask": "Automated checks; indicate AI-generated content",
+  "elastic": "Assign pre-execution and post-execution workflows to an agent to stamp an AI notice, log the exchange and run follow-up checks. Test whether a post-execution step can block a reply in your design.",
+  "yours": "Decide what the notice says and which checks matter; test your own reply flow.",
+  "docs": [
+   {
+    "t": "Agents and workflows",
+    "u": "https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/agents-and-workflows"
+   }
+  ]
+ },
+ {
+  "guidance": "V",
+  "paras": "84–88, 99, 134, 166",
+  "ask": "Testing for faithfulness and relevance; regression after change",
+  "elastic": "LLM-as-a-judge evaluation built as a Workflow (correctness, faithfulness, context relevance), run on every model, prompt or retrieval change. Pair with expert review.",
+  "yours": "Choose the tests, thresholds and reviewers; interpret fairness and explainability.",
+  "docs": [
+   {
+    "t": "RAG evaluation with Workflows",
+    "u": "https://www.elastic.co/search-labs/blog/rag-evaluation-elasticsearch-workflows"
+   },
+   {
+    "t": "Agent evaluation",
+    "u": "https://www.elastic.co/search-labs/blog/ai-agent-evaluation-elastic"
+   }
+  ]
+ },
+ {
+  "guidance": "V, VII, X",
+  "paras": "98, 142, 166",
+  "ask": "Who changed an agent, tool or instruction; conversation history",
+  "elastic": "Kibana audit events for creating, updating and deleting agents, tools and skills, and for conversation creation; persisted conversation history; collected agent traces (optionally with the system prompt). Keep your own version record of instructions.",
+  "yours": "Keep your own version history of agent instructions; review the audit trail.",
+  "docs": [
+   {
+    "t": "Collect Agent Builder traces",
+    "u": "https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/collect-traces"
+   },
+   {
+    "t": "Custom agents",
+    "u": "https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/custom-agents"
+   }
+  ]
+ },
+ {
+  "guidance": "IX, X",
+  "paras": "158, 168",
+  "ask": "AI-specific threat detection",
+  "elastic": "Prebuilt detection rules for AI agents and LLM platforms mapped to MITRE ATLAS (announced with Elastic 9.6; confirm in your release notes).",
+  "yours": "Tune and triage the rules; run the response process.",
+  "docs": [
+   {
+    "t": "AI security detection rules",
+    "u": "https://elastic.co/security-labs/blog/ai-security-detection-rules-coding-agents-mcp"
+   },
+   {
+    "t": "MITRE ATLAS coverage",
+    "u": "https://elastic.co/security-labs/blog/mitre-atlas-elastic-security-detection-coverage"
+   }
+  ]
+ },
+ {
+  "guidance": "V",
+  "paras": "77, 154",
+  "ask": "Find and protect PII in free text",
+  "elastic": "Import an NER model, run it in an ingest pipeline, then redact; custom patterns via the redact processor. Example models detect people, places and organisations, not account numbers.",
+  "yours": "Decide which identifiers to protect; add custom patterns for account numbers.",
+  "docs": [
+   {
+    "t": "NER example",
+    "u": "https://www.elastic.co/docs/explore-analyze/machine-learning/nlp/ml-nlp-ner-example"
+   },
+   {
+    "t": "Redact processor",
+    "u": "https://www.elastic.co/docs/reference/enrich-processor/redact-processor"
+   }
+  ]
+ },
+ {
+  "guidance": "VI, IX",
+  "paras": "111–114, 119, 157",
+  "ask": "Data residency, encryption, certifications; assessing the platform itself",
+  "elastic": "Hosted regions in Mumbai (AWS, GCP) and Central India (Azure); self-managed for on-prem; customer-managed keys on Cloud Hosted (Enterprise); FIPS mode for self-managed / ECK; Trust Center for certifications. You still assess Elastic as a third party.",
+  "yours": "Check certifications against your own requirements; document the assessment.",
+  "docs": [
+   {
+    "t": "Cloud regions",
+    "u": "https://www.elastic.co/docs/reference/cloud/cloud-hosted/regions"
+   },
+   {
+    "t": "Customer-managed keys",
+    "u": "https://www.elastic.co/docs/deploy-manage/security/encrypt-deployment-with-customer-managed-encryption-key"
+   },
+   {
+    "t": "Trust Center",
+    "u": "https://www.elastic.co/trust"
+   }
+  ]
+ },
+ {
+  "guidance": "II, VII, IX",
+  "paras": "31, 139, 157",
+  "ask": "Least-privilege access to data, tools and AI components",
+  "elastic": "Role-based access control with document- and field-level security; scoped API keys; Agent Builder privileges and MCP tool calls limited to the caller’s permissions.",
+  "yours": "Decide who gets which role; review access regularly.",
+  "docs": [
+   {
+    "t": "Document & field-level security",
+    "u": "https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/controlling-access-at-document-field-level"
+   },
+   {
+    "t": "Agent Builder permissions",
+    "u": "https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/permissions"
+   }
+  ]
+ },
+ {
+  "guidance": "V",
+  "paras": "77–80, 119, 154",
+  "ask": "Data suitability, provenance, privacy, sensitive data handling",
+  "elastic": "Ingest pipelines incl. the redact processor to mask sensitive values before indexing; per-index and per-field permissions; choose where data lives (self-managed or cloud region).",
+  "yours": "Judge relevance, consent and fairness of the data; a platform cannot.",
+  "docs": [
+   {
+    "t": "Redact processor",
+    "u": "https://www.elastic.co/docs/reference/enrich-processor/redact-processor"
+   },
+   {
+    "t": "Self-managed deployment",
+    "u": "https://www.elastic.co/docs/deploy-manage/deploy/self-managed"
+   }
+  ]
+ },
+ {
+  "guidance": "VII",
+  "paras": "131, 133, 143–144",
+  "ask": "Reduce hallucination with trusted sources and retrieval; know what influences an output",
+  "elastic": "Hybrid search (BM25 + vector) with reciprocal rank fusion, semantic_text and reranking retrievers; return the retrieved passages alongside answers.",
+  "yours": "Curate the trusted sources; decide what the system may answer.",
+  "docs": [
+   {
+    "t": "Hybrid search with semantic_text",
+    "u": "https://www.elastic.co/docs/solutions/search/hybrid-semantic-text"
+   },
+   {
+    "t": "Inference API",
+    "u": "https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-inference"
+   }
+  ]
+ },
+ {
+  "guidance": "VII",
+  "paras": "139–142",
+  "ask": "Define agent permissions and tools; reconstruct agent actions",
+  "elastic": "Agent Builder exposes explicit tools (e.g. ES|QL, index search, MCP); give agents read-only tools; log tool calls and conversations to data streams for reconstruction.",
+  "yours": "Decide which tools each agent gets, and keep them read-only where possible.",
+  "docs": [
+   {
+    "t": "Agent Builder",
+    "u": "https://www.elastic.co/docs/explore-analyze/ai-features/elastic-agent-builder"
+   },
+   {
+    "t": "Tools",
+    "u": "https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/tools"
+   },
+   {
+    "t": "MCP server",
+    "u": "https://www.elastic.co/docs/explore-analyze/ai-features/agent-builder/mcp-server"
+   }
+  ]
+ },
+ {
+  "guidance": "VII, IX",
+  "paras": "142, 163",
+  "ask": "Independent ability to suspend or terminate an agent; kill switch",
+  "elastic": "Invalidate the API key or revoke the role the agent runs under, which cuts its data access immediately. Application-level switches are still yours to build.",
+  "yours": "Build any application-level switch; define who can pull the plug and when.",
+  "docs": [
+   {
+    "t": "API keys",
+    "u": "https://www.elastic.co/docs/deploy-manage/api-keys/elasticsearch-api-keys"
+   }
+  ]
+ },
+ {
+  "guidance": "V, X",
+  "paras": "94–97, 166–167",
+  "ask": "Monitor performance, drift, anomalies; thresholds and escalation",
+  "elastic": "LLM observability (latency, token use, errors, prompts/responses) for providers such as Bedrock, Azure OpenAI, Vertex AI; ML anomaly detection; alerting rules; SLOs.",
+  "yours": "Set thresholds, owners and escalation paths.",
+  "docs": [
+   {
+    "t": "LLM observability",
+    "u": "https://www.elastic.co/docs/solutions/observability/apps/llm-observability"
+   },
+   {
+    "t": "Anomaly detection",
+    "u": "https://www.elastic.co/docs/explore-analyze/machine-learning/anomaly-detection"
+   },
+   {
+    "t": "Alerting",
+    "u": "https://www.elastic.co/docs/explore-analyze/alerting/alerts"
+   },
+   {
+    "t": "SLOs",
+    "u": "https://www.elastic.co/docs/solutions/observability/incident-management/service-level-objectives-slos"
+   }
+  ]
+ },
+ {
+  "guidance": "V",
+  "paras": "95",
+  "ask": "Detect gradual degradation, not just outages",
+  "elastic": "Model quality is not measured automatically: log evaluation scores or outcome metrics per release, then trend them and alert on deviation.",
+  "yours": "Log quality scores per release and set the deviation limits.",
+  "docs": [
+   {
+    "t": "Anomaly detection",
+    "u": "https://www.elastic.co/docs/explore-analyze/machine-learning/anomaly-detection"
+   }
+  ]
+ },
+ {
+  "guidance": "X",
+  "paras": "166, 169–170",
+  "ask": "Keep information to investigate; root-cause an incident",
+  "elastic": "Audit logging for Elasticsearch and Kibana; APM / OpenTelemetry traces; correlate in one place.",
+  "yours": "Define what to retain and who investigates; run the root-cause review.",
+  "docs": [
+   {
+    "t": "Audit logging",
+    "u": "https://www.elastic.co/guide/en/elasticsearch/reference/current/enable-audit-logging.html"
+   },
+   {
+    "t": "APM",
+    "u": "https://www.elastic.co/docs/solutions/observability/apm"
+   }
+  ]
+ },
+ {
+  "guidance": "IX, X",
+  "paras": "158, 168–170",
+  "ask": "Detect manipulation or misuse; manage incidents",
+  "elastic": "Detection rules and alerts over AI telemetry; cases to track the incident. Elastic’s LLM monitoring material describes watching prompts and responses for sensitive data leaks and prompt injection.",
+  "yours": "Define misuse scenarios and the incident process.",
+  "docs": [
+   {
+    "t": "Elastic Security cases",
+    "u": "https://www.elastic.co/docs/solutions/security/investigate/cases"
+   },
+   {
+    "t": "AI-assisted security ops",
+    "u": "https://www.elastic.co/docs/solutions/security/ai"
+   }
+  ]
+ },
+ {
+  "guidance": "V",
+  "paras": "100, 102, 106–109",
+  "ask": "AI inventory, documentation, version records, revert",
+  "elastic": "Index inventory and change records as documents; dashboards for owners and tiers; snapshot and restore to roll back retrieval indices. No turnkey “AI registry”.",
+  "yours": "Own the inventory content and keep your own version history; no turnkey registry.",
+  "docs": [
+   {
+    "t": "Snapshot and restore",
+    "u": "https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore"
+   }
+  ]
+ },
+ {
+  "guidance": "V",
+  "paras": "104, 109",
+  "ask": "Retain records for disputes; period per own policy",
+  "elastic": "Index lifecycle management and data tiers to retain and age out interaction and decision records on your schedule.",
+  "yours": "Set the retention period in your policy.",
+  "docs": [
+   {
+    "t": "ILM",
+    "u": "https://www.elastic.co/docs/manage-data/lifecycle/index-lifecycle-management"
+   },
+   {
+    "t": "Data streams",
+    "u": "https://www.elastic.co/docs/manage-data/data-store/data-streams"
+   }
+  ]
+ },
+ {
+  "guidance": "VI",
+  "paras": "120–124",
+  "ask": "Avoid concentration; keep alternatives; exit and portability",
+  "elastic": "Model-agnostic Inference API (swap providers, host your own); deploy self-managed or on a choice of clouds; open APIs and standard data formats. See my LiteLLM post for a private-model example.",
+  "yours": "Choose alternative models and exit plans; negotiate the contracts.",
+  "docs": [
+   {
+    "t": "Inference API",
+    "u": "https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-inference"
+   },
+   {
+    "t": "LiteLLM + Elasticsearch (my post)",
+    "u": "/blogs/vector-search-with-litellm-elasticsearch/"
+   }
+  ]
+ },
+ {
+  "guidance": "IX",
+  "paras": "162–164",
+  "ask": "Operate safely when the model or service is unavailable; test fallbacks",
+  "elastic": "Replicas and cross-cluster replication for availability; keyword (lexical) search as a fallback when embedding or LLM services fail; snapshots for recovery.",
+  "yours": "Define fallbacks and test them regularly.",
+  "docs": [
+   {
+    "t": "Cross-cluster replication",
+    "u": "https://www.elastic.co/docs/deploy-manage/tools/cross-cluster-replication"
+   }
+  ]
+ },
+ {
+  "guidance": "III, IV",
+  "paras": "49, 59–60",
+  "ask": "Sandboxes; Indian-language and voice access",
+  "elastic": "Separate deployments or Spaces for experiments; multilingual embedding models via the Inference API for Indian-language retrieval.",
+  "yours": "Decide who may experiment and under what rules.",
+  "docs": [
+   {
+    "t": "Inference API",
+    "u": "https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-inference"
+   }
+  ]
+ },
+ {
+  "guidance": "VIII",
+  "paras": "149–153",
+  "ask": "Disclose AI, explain, human channel, grievance",
+  "elastic": "Record the disclosure shown, the passages behind an explanation, each hand-off to a person and each override; route escalations through a human-in-the-loop step; tag AI-related complaints so reviewers and audit can search them. The duty itself, the human channel and grievance routing stay with your teams.",
+  "yours": "The disclosure duty, the human channel and the grievance process.",
+  "docs": []
+ },
+ {
+  "guidance": "II",
+  "paras": "18–45",
+  "ask": "Strategy, policy, appetite, three lines, tiering",
+  "elastic": "The decisions are the Board’s. Hold the inventory, approvals and exceptions as indexed records; build Board and second-line dashboards (tier, owner, incidents); make the policy searchable for staff.",
+  "yours": "The decisions themselves: policy, appetite, three lines of defence, tiering.",
+  "docs": []
+ }
+]
