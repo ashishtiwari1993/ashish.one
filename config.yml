@@ -44,7 +44,7 @@ params:
   images:
     - '/img/speaker-pic/ashish.jpg'
   DateFormat: 'January 2, 2006'
-  defaultTheme: dark
+  defaultTheme: light
   disableThemeToggle: false
   ShowFullTextinRSS: true
   ShowReadingTime: true
