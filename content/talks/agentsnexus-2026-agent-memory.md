@@ -4,7 +4,7 @@ date: 2026-09-05T12:00:00+05:30
 draft: false
 type: "post"
 slug: "agentsnexus-2026-agent-memory"
-tags: ["elasticsearch","agents","agent-memory","genai","context-engineering","agentic-ai"]
+tags: ["elasticsearch","agents","agent-memory","GenAI","context-engineering","Agentic AI"]
 categories: ["Elastic"]
 description: "AgentsNexus India 2026 talk on why larger context windows are not a substitute for real agent memory, and how to build durable memory for autonomous agents."
 cover:

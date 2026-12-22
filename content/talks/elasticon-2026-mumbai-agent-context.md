@@ -4,7 +4,7 @@ date: 2026-12-10T12:00:00+05:30
 draft: false
 type: "post"
 slug: "elasticon-2026-mumbai-agent-context"
-tags: ["elasticsearch","agents","context-engineering","genai","agentic-ai","elasticon"]
+tags: ["elasticsearch","agents","context-engineering","GenAI","Agentic AI","elasticon"]
 categories: ["Elastic"]
 description: "Elastic{ON} 2026 Mumbai talk on how Elastic's context layer brings Elasticsearch relevance and efficiency to retrieving, assembling and maintaining context for AI agents, cutting cost and errors."
 cover:

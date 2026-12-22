@@ -4,7 +4,7 @@ date: 2025-08-25T11:29:16+05:30
 draft: false
 type: "post"
 slug: "laracon-2024"
-tags: ["elasticsearch","genai","RAG","vector-search","semantic-search","LLMs","PHP","Laravel"]
+tags: ["elasticsearch","GenAI","RAG","vector-search","semantic-search","LLMs","PHP","Laravel"]
 categories: ["Elastic"]
 description: "Laracon India 2024 talk on building no-code RAG chatbots with PHP, LLMs, and Elasticsearch using the Elephant PHP library."
 cover:
