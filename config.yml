@@ -86,7 +86,7 @@ params:
   profileMode:
     enabled: true
     title: "Ashish Tiwari"
-    subtitle: "Principal Solutions Architect · Search & GenAI @ Elastic"
+    subtitle: "Search AI Specialist @ Elastic"
     imageUrl: "/img/speaker-pic/ashish-circle.png"
     imageTitle: "Ashish Tiwari"
     buttons:
