@@ -5,13 +5,14 @@ date: 2019-09-03T15:11:45+05:30
 
 ![Ashish Tiwari](/img/speaker-pic/ashish.jpg)
 
-I’m a **Principal Solutions Architect – Search & GenAI Specialist**, passionate about building and scaling search and GenAI-driven solutions. My journey started as a Software Engineer, and over the years I’ve worked across diverse stacks, databases, and programming languages—solving real-world problems and learning from some of the best minds in the industry.
+I'm a **Search AI Specialist at Elastic**, based in Mumbai. I work on the whole path from data to AI agents: hybrid and vector search, embeddings and RAG, and the agents built on top, including their tools, memory, workflows and evaluation.
 
-Having worn multiple hats in startups, I’ve gained hands-on experience in system design, architecture, scaling, coding, maintenance, customer support, marketing, and community engagement. Lately, my focus has been on Generative AI, vector search, embeddings, and Retrieval-Augmented Generation (RAG)—helping bridge the gap between unstructured data and intelligent search experiences.
+Right now much of my work is helping customers bring the right context to their AI agents: the right data, retrieved at the right moment, with the right permissions. An agent that can search well is only part of the job. It also has to remember, take actions safely, and be something you can test and trust in production.
 
-I’m an open-source enthusiast who loves contributing back and sharing knowledge through blogs, talks, and community initiatives. Outside of work, I spend time experimenting with new technologies, writing, and engaging with the community.
+I started as a software engineer and spent years in startups, where I did a bit of everything: architecture, scaling, support, even marketing. That habit of owning the whole problem still shapes how I work, and how I explain things.
 
-Based in Mumbai, India, this space is where I share my thoughts, learnings, and findings around the evolving world of Search and GenAI.
+This blog is where I share what I learn: hands-on guides, conference talks, debugging stories and the occasional deep dive into a topic I wish someone had explained better. I'm an open-source enthusiast, and I like giving back.
 
-Thanks.  
-**Ashish Tiwari** 
+If something here helps, or you think I got it wrong, I'd like to hear from you.
+
+**Ashish Tiwari**

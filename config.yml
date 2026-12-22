@@ -30,7 +30,7 @@ params:
   env: production
   mainSections:
     - post
-  description: "Ashish Tiwari — Principal Solutions Architect specializing in Search, GenAI, vector search, RAG, and Elasticsearch. Blogs, talks, and technical gists."
+  description: "Ashish Tiwari — Search AI Specialist at Elastic, working on search, GenAI, vector search, RAG, AI agents, and Elasticsearch. Blogs, talks, and technical gists."
   author: Ashish Tiwari
   title: "Ashish Tiwari | Search & GenAI Engineer"
   keywords:
